@@ -3,1665 +3,740 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Allan Johnson — A Story in Motion</title>
-<meta name="description" content="Allan Johnson — journalist, storyteller and Content Manager at Kerala Product Hunt, Kochi. Every story has a story behind it.">
-<meta name="theme-color" content="#111310">
+<title>Allan Johnson — every story has a story behind it</title>
+<meta name="description" content="Allan Johnson — journalist, ghostwriter and Content Manager at KPH, Kochi.">
+<meta name="theme-color" content="#0E4436">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://images.unsplash.com">
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=DM+Sans:opsz,wght@9..40,400;9..40,500&family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@1,9..144,400..700&family=Manjari:wght@700&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/cut-01.png">
 <script>
-  /* Motion is optimistic: removed again if GSAP fails to load or the visitor prefers reduced motion. */
-  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    document.documentElement.classList.remove('motion');
-  }
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.remove('motion');
 </script>
 <style>
-/* =========================================================
-   0. TOKENS
-   ========================================================= */
 :root{
-  --black:#111310; --char:#191B19; --olive:#353B32; --off:#F0E9DC;
-  --cream:#F3EFE5; --paper:#E7E0D3; --warm:#B8B1A3; --ink:#292923;
-  --rust:#B75E40; --copper:#C28B56; --sage:#657467;
-  --bg:#111310; --fg:#F0E9DC;
-  --serif:'Instrument Serif', 'Times New Roman', Georgia, serif;
-  --sans:'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --ui:'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --mono:'Space Mono', ui-monospace, Menlo, monospace;
-  --hand:'Caveat', 'Bradley Hand', cursive;
-  --pad:clamp(1.25rem, 4.2vw, 4.5rem);
-  --ease:cubic-bezier(.2,.7,.1,1);
+  --ink:#151311; --cream:#F7F1E1; --paper:#FFFDF6;
+  --green:#0E4436; --gold:#EDB847; --red:#CC4A2E; --lime:#CFE27F; --blue:#173C70; --pink:#F5B9C9; --sky:#9FD3E6;
+  --display:'Bricolage Grotesque', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --accent:'Fraunces', Georgia, serif;
+  --mono:'DM Mono', ui-monospace, Menlo, monospace;
+  --bg:#0E4436; --fg:#F7F1E1;
+  --river:108px; --pad:clamp(1.2rem, 4.2vw, 4.4rem);
+  --spring:cubic-bezier(.34,1.56,.64,1);
 }
-
-/* =========================================================
-   1. BASE
-   ========================================================= */
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;background:var(--bg)}
-html.lenis,html.lenis body{height:auto}
-.lenis.lenis-smooth{scroll-behavior:auto!important}
-.lenis.lenis-stopped{overflow:hidden}
-body{
-  margin:0;font-family:var(--sans);font-size:clamp(1rem,.95rem + .22vw,1.125rem);line-height:1.6;
-  background:var(--bg);color:var(--fg);overflow-x:hidden;
-  transition:background-color .9s var(--ease), color .9s var(--ease);
-}
-img{display:block;max-width:100%}
+html{background:var(--bg);transition:background-color .7s ease;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html.motion{scroll-snap-type:y mandatory}
+body{margin:0;color:var(--fg);font-family:var(--display);font-size:clamp(1rem,.95rem + .3vw,1.2rem);line-height:1.45;overflow-x:hidden;transition:color .5s ease;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3,p,ul,ol,figure{margin:0;padding:0}
+ul,ol{list-style:none}
 a{color:inherit}
-figure{margin:0}
-h1,h2,h3,h4,p{margin:0}
-ol,ul{margin:0;padding:0;list-style:none}
-em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
-button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
-:focus-visible{outline:2px solid var(--rust);outline-offset:4px;border-radius:2px}
-::selection{background:var(--rust);color:var(--off)}
-.sr{position:absolute!important;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-.skip{position:fixed;left:1rem;top:-5rem;z-index:300;background:var(--off);color:var(--black);padding:.7rem 1.1rem;font:500 .85rem var(--ui);text-decoration:none}
-.skip:focus{top:1rem}
-.meta{font-family:var(--mono);font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;line-height:1.55;font-weight:400}
-.wrap{padding-inline:var(--pad)}
-.w{display:inline-block}
-.dim{opacity:.62}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+.skip{position:fixed;left:1rem;top:-5rem;z-index:99;background:var(--ink);color:var(--cream);padding:.6rem 1rem;border-radius:999px}
+.skip:focus{top:1.2rem}
+[lang="ml"]{font-family:'Manjari',sans-serif;font-weight:700}
+[lang="hi"]{font-family:'Tiro Devanagari Hindi',serif}
 
-/* temporary-image tag: honest labelling of placeholder photography */
-.temp{position:relative}
-.temp::after{
-  content:attr(data-temp);position:absolute;right:.5rem;bottom:.45rem;z-index:3;
-  font:400 .52rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;
-  color:#F0E9DC;background:rgba(17,19,16,.55);padding:.3rem .4rem;pointer-events:none;
-}
-.temp:not([data-temp])::after{content:'Temporary image'}
+/* kasavu border — the gold stripe of a Kerala mundu */
+.kasavu{position:fixed;left:0;right:0;top:0;height:11px;z-index:60;pointer-events:none;
+  background:linear-gradient(to bottom,#F5EBD0 0 2px,#D9A93B 2px 6px,#F5EBD0 6px 8px,#D9A93B 8px 9px,#F5EBD0 9px 11px)}
 
-/* film grain — static, no continuous animation */
-.grain{
-  position:fixed;inset:0;z-index:150;pointer-events:none;opacity:.07;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
+/* nav */
+.nav{position:fixed;top:22px;left:var(--pad);right:var(--pad);z-index:55;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+.nav a{pointer-events:auto}
+.logo{font-weight:800;font-size:1.15rem;letter-spacing:-.04em;text-decoration:none;background:var(--cream);color:var(--ink);border:2.5px solid var(--ink);border-radius:999px;padding:.28rem .8rem .34rem;box-shadow:3px 3px 0 var(--ink);transform:rotate(-3deg);display:inline-block;transition:transform .25s var(--spring)}
+.logo:hover{transform:rotate(3deg) scale(1.06)}
+.logo span{font-family:var(--accent);font-style:italic;font-weight:500;color:var(--red)}
+.pills{display:flex;gap:.4rem}
+.pill{font-weight:700;font-size:.8rem;text-decoration:none;background:var(--ink);color:var(--cream);border:2px solid var(--cream);border-radius:999px;padding:.42rem .9rem;transition:transform .2s var(--spring),background-color .2s}
+.pill:hover{transform:translateY(-2px) rotate(-2deg);background:var(--red)}
 
-/* mask lines */
-.ml{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
-.ml>span{display:block}
+/* scenes — one moment per scroll */
+.scene{position:relative;height:calc(var(--steps,1) * 100vh);height:calc(var(--steps,1) * 100svh)}
+.snap{position:absolute;left:0;width:1px;height:100vh;height:100svh;scroll-snap-align:start;scroll-snap-stop:always;pointer-events:none}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;padding:96px var(--pad) calc(var(--river) + 12px)}
+.txt{position:relative;z-index:5;max-width:min(40rem,44vw)}
+.kick{font-family:var(--mono);font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;display:inline-flex;align-items:center;gap:.5rem;opacity:.85}
+.kick::before{content:'';width:9px;height:9px;border-radius:50%;background:currentColor}
+.h{font-weight:800;font-size:clamp(3rem,7.6vw,8.6rem);line-height:.88;letter-spacing:-.05em;margin-top:.9rem}
+.h em{font-family:var(--accent);font-weight:500;letter-spacing:-.03em;font-style:italic;color:var(--hl,var(--gold))}
+.h .w{display:inline-block}
+.lede{margin-top:1.4rem;font-size:clamp(1.1rem,1.45vw,1.45rem);line-height:1.38;max-width:30ch}
+.lede b{font-weight:750}
+.small{margin-top:.9rem;font-size:.95rem;opacity:.8;max-width:38ch}
+.hint{position:absolute;left:var(--pad);bottom:calc(var(--river) + 18px);font-family:var(--mono);font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;display:flex;gap:.6rem;align-items:center;z-index:6}
+.hint i{display:inline-block;font-style:normal;animation:nudge 1.4s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateY(5px)}}
+.skipnext{font-family:var(--mono);font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;text-decoration:none;border-bottom:1.5px solid currentColor;padding-bottom:2px}
 
-/* =========================================================
-   2. HUD — navigation, chapter, progress
-   ========================================================= */
-.hud{
-  position:fixed;inset:0 0 auto 0;z-index:100;
-  display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:1rem;
-  padding:1.05rem var(--pad);font-family:var(--ui);font-size:.78rem;letter-spacing:.06em;
-}
-.hud a{text-decoration:none}
-.hud__mark{font-family:var(--sans);font-weight:800;letter-spacing:.02em;text-transform:uppercase;font-size:.8rem;justify-self:start}
-.hud__short{display:none}
-.hud__chapter{display:flex;gap:.7rem;align-items:baseline;font-family:var(--mono);font-size:.62rem;letter-spacing:.18em;text-transform:uppercase}
-.hud__num{opacity:.55}
-.hud__right{justify-self:end;display:flex;align-items:center;gap:clamp(.9rem,2vw,1.8rem)}
-.hud__nav{display:flex;gap:clamp(.9rem,2vw,1.8rem);text-transform:uppercase}
-.hud__nav a,.hud__btn{position:relative;padding:.35rem 0;text-transform:uppercase;letter-spacing:.08em;font-size:.72rem}
-.hud__nav a::after,.hud__btn::after{content:'';position:absolute;left:0;right:0;bottom:.1rem;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .25s var(--ease)}
-.hud__nav a:hover::after,.hud__btn:hover::after{transform:scaleX(1);transform-origin:left}
-.hud__sound{display:inline-flex;align-items:center;gap:.45rem}
-.bars{display:inline-flex;gap:2px;align-items:flex-end;height:10px}
-.bars i{width:2px;height:3px;background:currentColor;transition:height .3s var(--ease)}
-.hud__sound[aria-pressed="true"] .bars i:nth-child(1){height:7px}
-.hud__sound[aria-pressed="true"] .bars i:nth-child(2){height:10px}
-.hud__sound[aria-pressed="true"] .bars i:nth-child(3){height:5px}
-.hud__progress{position:absolute;left:0;right:0;bottom:0;height:1px}
-.hud__progress::before{content:'';position:absolute;inset:0;background:currentColor;opacity:.12}
-.hud__progress span{position:absolute;inset:0;background:var(--rust);transform-origin:left;transform:scaleX(0)}
+/* pop-in system: each scene replays when you arrive */
+.pop{transform:rotate(var(--r,0deg))}
+.motion .pop{opacity:0;transform:translate(var(--fx,0px),var(--fy,46px)) scale(var(--fs,.6)) rotate(calc(var(--r,0deg) + var(--fr,-8deg)));
+  transition:opacity .3s ease,transform .75s var(--spring);transition-delay:calc(var(--d,0) * 1s)}
+.motion .is-in .pop{opacity:1;transform:rotate(var(--r,0deg))}
+.motion .scene:not(.is-in) .pop{transition-delay:0s;transition-duration:.25s}
+.from-l{--fx:-140px;--fy:0px;--fs:.9}
+.from-r{--fx:140px;--fy:0px;--fs:.9}
+.drop{--fy:-160px;--fr:-25deg;--fs:1.1}
+.rise{--fy:140px;--fs:.95;--fr:0deg}
 
-/* side rail — scroll progress with chapter ticks */
-.rail{position:fixed;right:clamp(.8rem,1.6vw,1.6rem);top:50%;height:38vh;transform:translateY(-50%);z-index:90;width:20px}
-.rail__track{position:absolute;left:50%;top:0;bottom:0;width:1px}
-.rail__track::before{content:'';position:absolute;inset:0;background:currentColor;opacity:.18}
-.rail__fill{position:absolute;inset:0;background:var(--rust);transform-origin:top;transform:scaleY(0)}
-.rail li{position:absolute;left:0;width:20px;height:20px;transform:translateY(-50%)}
-.rail a{display:grid;place-items:center;width:20px;height:20px}
-.rail a::before{content:'';width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.45;transition:transform .25s var(--ease),opacity .25s,background-color .25s}
-.rail a.is-active::before{opacity:1;background:var(--rust);transform:scale(1.6)}
-.rail a:hover::before{opacity:1;transform:scale(1.6)}
-.rail__lbl{position:absolute;right:26px;top:50%;transform:translate(6px,-50%);white-space:nowrap;font:400 .58rem var(--mono);letter-spacing:.14em;text-transform:uppercase;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s var(--ease)}
-.rail a:hover .rail__lbl,.rail a:focus-visible .rail__lbl{opacity:.9;transform:translate(0,-50%)}
+/* stickers */
+.stk{position:absolute;z-index:6;display:inline-flex;align-items:center;gap:.45em;white-space:nowrap;font-weight:800;font-size:clamp(.78rem,1.05vw,1.02rem);letter-spacing:-.01em;
+  color:var(--ink);background:var(--c,var(--cream));border:2.5px solid var(--ink);border-radius:999px;padding:.5em 1em .55em;box-shadow:4px 4px 0 var(--ink)}
+.stk--sq{border-radius:14px;white-space:normal;flex-direction:column;align-items:flex-start;gap:.2em;max-width:16rem;line-height:1.25;padding:.75em .95em .85em}
+.stk--sq b{font-size:1.05em}
+.stk--sq span{font-weight:500;font-size:.88em}
+.bubble{position:absolute;z-index:7;background:var(--paper);color:var(--ink);border:2.5px solid var(--ink);border-radius:22px;padding:.8em 1.05em;font-weight:700;font-size:clamp(.85rem,1.1vw,1.08rem);line-height:1.2;max-width:14rem;box-shadow:4px 4px 0 var(--ink)}
+.bubble::after{content:'';position:absolute;left:22%;bottom:-14px;width:22px;height:22px;background:var(--paper);border-right:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:rotate(45deg) skew(8deg,8deg)}
+.bubble em{font-family:var(--accent);font-weight:500}
 
-/* menu overlay */
-.menu{
-  position:fixed;inset:0;z-index:200;background:var(--black);color:var(--off);
-  display:grid;grid-template-rows:auto 1fr auto;padding:1.05rem var(--pad) 2rem;
-  visibility:hidden;opacity:0;transition:opacity .45s var(--ease),visibility 0s .45s;
-}
-.menu.is-open{visibility:visible;opacity:1;transition:opacity .45s var(--ease)}
-.menu__top{display:flex;justify-content:space-between;align-items:center;font-family:var(--ui);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}
-.menu__list{align-self:center;counter-reset:m}
-.menu__list li{overflow:hidden;border-top:1px solid rgba(240,233,220,.12)}
-.menu__list li:last-child{border-bottom:1px solid rgba(240,233,220,.12)}
-.menu__list a{display:flex;align-items:baseline;gap:clamp(1rem,3vw,3rem);padding:.35em 0;text-decoration:none;font-family:var(--serif);font-size:clamp(1.9rem,5.2vw,4.6rem);line-height:1.05;transform:translateY(105%);transition:transform .7s var(--ease),color .25s}
-.menu.is-open .menu__list a{transform:none}
-.menu__list li:nth-child(2) a{transition-delay:.04s}.menu__list li:nth-child(3) a{transition-delay:.08s}.menu__list li:nth-child(4) a{transition-delay:.12s}.menu__list li:nth-child(5) a{transition-delay:.16s}.menu__list li:nth-child(6) a{transition-delay:.2s}.menu__list li:nth-child(7) a{transition-delay:.24s}
-.menu__list a:hover,.menu__list a:focus-visible{color:var(--rust)}
-.menu__list a:hover em{color:var(--off)}
-.menu__list .meta{min-width:2.6rem;opacity:.55}
-.menu__foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
-.menu__foot a{text-decoration:none}
+/* cut-out photos treated as stickers */
+.cut{position:absolute;z-index:4;width:auto;
+  filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(9px 11px 0 rgba(0,0,0,.22))}
+.svgst{position:absolute;z-index:5;filter:drop-shadow(4px 4px 0 var(--ink))}
+.svgst svg{display:block;width:100%;height:auto;overflow:visible}
 
-/* =========================================================
-   3. SCENE 01 — THE OPENING
-   ========================================================= */
-.opening{position:relative;color:var(--off)}
-.opening__stage{
-  position:relative;min-height:100vh;overflow:hidden;
-  display:grid;grid-template-columns:1.15fr .85fr;gap:2rem;align-items:end;
-  padding:7.5rem var(--pad) 4.5rem;
-}
-.opening__media{grid-column:2;grid-row:1/3;position:relative;height:74vh;overflow:hidden;background:#1d201c}
-.opening__media img{width:100%;height:100%;object-fit:cover;object-position:50% 0;filter:saturate(.82) contrast(1.06) brightness(.86) sepia(.08)}
-.opening__shade{position:absolute;inset:0;pointer-events:none;opacity:.55;
-  background:linear-gradient(90deg,rgba(17,19,16,.88) 0%,rgba(17,19,16,.25) 38%,rgba(17,19,16,0) 60%),linear-gradient(180deg,rgba(17,19,16,.55) 0%,rgba(17,19,16,0) 22%,rgba(17,19,16,0) 70%,rgba(17,19,16,.6) 100%)}
-.opening__frame{display:none}
-.opening__meta{grid-column:1;grid-row:1;align-self:start;max-width:22ch;opacity:.7}
-.opening__title{
-  grid-column:1/-1;grid-row:2;position:relative;z-index:2;
-  font-weight:800;text-transform:uppercase;letter-spacing:-.05em;line-height:.84;
-  font-size:clamp(3.1rem,9.4vw,11.5rem);
-}
-.opening__title .ln{display:block;overflow:hidden;padding:.04em 0 .02em}
-.opening__title .ln>*{display:inline-block}
-.ln2{font-size:.4em;letter-spacing:.02em;padding-left:.18em!important;font-weight:500}
-.ln2 .ln2__inner{display:inline-flex;align-items:center;gap:.6em}
-.ln2 .ln2__inner::before{content:'';width:2.4em;height:1px;background:currentColor;opacity:.6}
-.ln3{padding-bottom:.14em!important}
-.beginning{font-size:1.5em;text-transform:none;letter-spacing:-.025em;color:var(--rust);line-height:.86;transform-origin:0% 75%;font-weight:400}
-.opening__line{grid-column:1;grid-row:3;font-family:var(--serif);font-size:clamp(1.35rem,2.4vw,2.4rem);line-height:1.12;max-width:19ch}
-.opening__line em{color:var(--copper)}
-.opening__cue{grid-column:1;grid-row:4;display:flex;gap:.6rem;align-items:center;opacity:.8}
-.opening__cue .arrow{display:inline-block}
-.opening__index{display:none}
+/* 1 hello */
+.s-hello .txt{margin-top:7vh}
+.s-hello .h{font-size:clamp(3.6rem,9.4vw,10.4rem)}
+.s-hello .cut{height:76%;right:15vw;bottom:calc(var(--river) - 18px)}
+.s-hello .b1{right:calc(15vw + 13vw);top:14%}
+.s-hello .t1{right:calc(15vw + 18vw);top:36%;--c:var(--gold)}
+.s-hello .t2{right:9vw;top:30%;--c:var(--pink)}
+.s-hello .t3{right:6vw;top:52%;--c:var(--lime)}
+.s-hello .t4{right:calc(15vw + 15vw);top:62%;--c:var(--cream)}
 
-/* =========================================================
-   4. SCENE 02 — THE PERSON BEHIND THE STORIES
-   ========================================================= */
-.person{position:relative}
-.person__open{padding:26vh var(--pad) 12vh}
-.person__open .meta{margin-bottom:2.2rem;opacity:.7}
-.display{font-family:var(--serif);font-weight:400;font-size:clamp(3rem,10.2vw,12.5rem);line-height:.9;letter-spacing:-.025em}
-.person__open .ml:nth-child(2)>span{padding-left:clamp(2rem,16vw,18rem)}
-.person__open em{color:var(--rust)}
+/* 2 reader */
+.s-reader{--hl:var(--red)}
+.s-reader .txt{margin-top:9vh}
+.s-reader .cut{height:74%;right:12vw;bottom:calc(var(--river) - 18px)}
+.s-reader .books{width:clamp(110px,12vw,190px);right:calc(12vw + 15vw);bottom:calc(var(--river) + 2px)}
+.s-reader .t1{right:6vw;top:22%;--c:var(--gold)}
+.s-reader .t2{right:calc(12vw + 16vw);top:28%;--c:var(--red);color:var(--cream)}
+.s-reader .t3{right:4vw;top:46%;--c:var(--sky)}
 
-.listen{position:relative;padding:8vh var(--pad) 14vh;display:grid;gap:2rem}
-.listen__photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:1.2rem;order:2}
-.frag{background:#FBF8F1;padding:.45rem .45rem 1.7rem;box-shadow:0 22px 40px -24px rgba(41,41,35,.55),0 2px 6px rgba(41,41,35,.08);transform:rotate(var(--r,0deg))}
-.frag img{width:100%;aspect-ratio:var(--ar,4/5);object-fit:cover;filter:saturate(.78) contrast(1.02) sepia(.12)}
-.frag figcaption{position:absolute;left:.6rem;bottom:.45rem;font:400 .52rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#6b675d}
-.frag.temp::after{bottom:auto;top:.8rem;right:.8rem}
-.note{font-family:var(--hand);font-size:clamp(1.25rem,1.8vw,1.75rem);line-height:1.05;color:var(--rust);transform:rotate(var(--r,-3deg));display:inline-block}
-.listen__notes{display:flex;flex-wrap:wrap;gap:1rem 2.5rem;order:3}
-.listen__line{order:1;text-align:left}
-.listen__big{max-width:12ch}
-.listen__line .meta{display:block;margin-bottom:1rem;opacity:.65}
-.listen__big{font-family:var(--serif);font-size:clamp(2.6rem,6.8vw,8rem);line-height:.95;letter-spacing:-.02em;display:block}
-.listen__big em{color:var(--rust)}
+/* 3 journalist */
+.s-journo .txt{margin-top:9vh}
+.s-journo .cut{height:72%;right:20vw;bottom:calc(var(--river) - 18px)}
+.s-journo .radio{width:clamp(120px,12vw,190px);right:5vw;top:16%}
+.s-journo .c1{right:4vw;top:calc(16% + 13vw);--c:var(--gold)}
+.s-journo .c2{right:calc(20vw + 17vw);top:22%;--c:var(--cream)}
+.s-journo .mic{width:clamp(56px,5vw,84px);right:calc(20vw + 20vw);bottom:calc(var(--river) + 40px)}
+.s-journo .t1{right:calc(20vw - 2vw);top:13%;--c:var(--lime)}
 
-.journey{position:relative;padding:6vh 0 16vh}
-.journey__track{position:relative;display:flex;flex-direction:column;gap:3.2rem;padding:0 var(--pad) 0 calc(var(--pad) + 2.2rem)}
-.journey__line{position:absolute;left:calc(var(--pad) + .5rem);top:0;bottom:0;width:1px}
-.journey__line::before{content:'';position:absolute;inset:0;background:currentColor;opacity:.2}
-.journey__fill{position:absolute;inset:0;background:var(--rust);transform-origin:top}
-.jt-intro{max-width:30rem}
-.jt-intro .meta{opacity:.65;margin-bottom:1.4rem;display:block}
-.jt-intro p.lede{font-family:var(--serif);font-size:clamp(1.6rem,2.6vw,2.6rem);line-height:1.1}
-.jt-intro p.lede em{color:var(--rust)}
-.slip{
-  position:relative;background:#FBF8F1;color:var(--ink);padding:1.8rem 1.6rem 1.6rem;max-width:26rem;
-  box-shadow:0 26px 46px -28px rgba(41,41,35,.5),0 1px 3px rgba(41,41,35,.08);
-  transform:rotate(var(--r,0deg));
-  clip-path:polygon(0 2%,6% 0,14% 1.5%,23% 0,35% 1.2%,48% 0,61% 1.4%,74% .2%,86% 1.6%,100% 0,100% 100%,0 100%);
-}
-.slip::before{content:'';position:absolute;top:0;left:50%;width:4.4rem;height:1.3rem;transform:translateX(-50%) rotate(-2deg);background:rgba(194,139,86,.28)}
-.slip__dot{position:absolute;left:calc(-1 * (2.2rem - .5rem) - 1.6rem - 4px);top:2.2rem;width:9px;height:9px;border-radius:50%;background:var(--rust);display:none}
-.slip__year{font-family:var(--serif);font-size:clamp(3.4rem,5.4vw,5.6rem);line-height:.85;letter-spacing:-.03em;color:transparent;-webkit-text-stroke:1px var(--ink)}
-.slip__year small{font-size:.38em;-webkit-text-stroke:0;color:var(--rust);font-style:italic;margin-left:.2em}
-.slip__place{display:block;margin:1.1rem 0 .6rem;color:#6b675d}
-.slip__title{font-weight:700;font-size:1.18rem;line-height:1.2;letter-spacing:-.01em}
-.slip__org{font-family:var(--serif);font-style:italic;font-size:1.2rem;line-height:1.2;margin-top:.2rem;color:var(--rust)}
-.slip__note{margin-top:.9rem;font-size:.92rem;line-height:1.5;color:#4b4a42}
-.jt-end{font-family:var(--serif);font-size:clamp(2rem,4vw,4rem);line-height:1;font-style:italic}
-.jt-end .meta{font-style:normal;display:block;margin-top:1rem;opacity:.6}
+/* 4 noticer */
+.s-notice{--hl:var(--red)}
+.s-notice .txt{margin-top:9vh}
+.clip{position:absolute;z-index:3;right:6vw;top:15%;width:min(30vw,440px);background:var(--paper);color:var(--ink);border:2.5px solid var(--ink);box-shadow:8px 8px 0 var(--ink);padding:1.1rem 1.2rem 1.3rem}
+.clip__top{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.62rem;text-transform:uppercase;letter-spacing:.06em;border-bottom:2px solid var(--ink);padding-bottom:.45rem}
+.clip__h{font-family:var(--accent);font-style:italic;font-weight:600;font-size:clamp(2.6rem,4.6vw,4.6rem);line-height:.9;letter-spacing:-.03em;margin-top:.8rem}
+.clip__s{font-weight:700;font-size:1.05rem;margin-top:.4rem}
+.clip__cols{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:1rem}
+.clip__cols span{display:block;height:7px;border-radius:4px;background:rgba(21,19,17,.16);margin-bottom:7px}
+.clip__cols span:nth-child(3n){width:72%}
+.clip__note{position:absolute;left:0;bottom:-1.7rem;font-family:var(--mono);font-size:.6rem;letter-spacing:.05em;text-transform:uppercase;opacity:.7}
+.s-notice .cut{height:70%;right:calc(6vw + min(30vw,440px) - 2vw);bottom:calc(var(--river) - 18px)}
+.s-notice .t1{right:3vw;top:calc(15% + 25vw);--c:var(--pink)}
+.s-notice .t2{right:calc(6vw + 22vw);top:10%;--c:var(--lime)}
 
-/* =========================================================
-   5. SCENE 03 — THE WAY HE SEES THE WORLD
-   ========================================================= */
-.persp{position:relative;color:var(--off)}
-.persp__open{padding:26vh var(--pad) 18vh}
-.persp__a{font-family:var(--ui);font-size:clamp(1.05rem,1.9vw,1.6rem);opacity:.62;margin-bottom:1.4rem}
-.strike{position:relative;display:inline-block}
-.strike::after{content:'';position:absolute;left:-2%;right:-2%;top:55%;height:2px;background:var(--rust);transform-origin:left;transform:scaleX(var(--s,1))}
-.persp__b{font-family:var(--serif);font-size:clamp(3rem,8.8vw,10.5rem);line-height:.92;letter-spacing:-.025em;max-width:12ch}
-.persp__b em{color:var(--copper)}
-.persp__lead{margin-top:3rem;max-width:34ch;opacity:.75}
+/* 5 work — a stack of cards, one per scroll */
+.s-work{--hl:var(--blue)}
+.s-work .txt{margin-top:8vh;max-width:min(34rem,38vw)}
+.dots{margin-top:2rem;display:grid;gap:.5rem}
+.dots li{display:flex;align-items:center;gap:.8rem;font-weight:700;font-size:.95rem;opacity:.42;transition:opacity .3s,transform .4s var(--spring)}
+.dots li b{display:grid;place-items:center;width:2rem;height:2rem;border:2.5px solid var(--ink);border-radius:50%;font-family:var(--mono);font-size:.72rem;transition:background-color .3s}
+.dots li.on{opacity:1;transform:translateX(8px)}
+.dots li.on b{background:var(--ink);color:var(--lime)}
+.s-work .skipnext{display:inline-block;margin-top:1.6rem}
+.deck{position:absolute;right:7vw;top:15%;width:min(42vw,620px);height:62%;z-index:4}
+.card{position:absolute;inset:0;background:var(--c);color:var(--ink);border:3px solid var(--ink);border-radius:28px;box-shadow:8px 8px 0 var(--ink);padding:clamp(1.2rem,2.4vw,2.2rem);display:flex;flex-direction:column;
+  transition:transform .75s var(--spring),opacity .45s ease}
+.card__top{display:flex;justify-content:space-between;align-items:flex-start;font-family:var(--mono);font-size:.75rem;letter-spacing:.05em;text-transform:uppercase}
+.card__icon{width:clamp(64px,7vw,104px)}
+.card__icon svg{width:100%;height:auto;overflow:visible}
+.card h3{font-weight:800;font-size:clamp(2.2rem,4vw,4.4rem);line-height:.9;letter-spacing:-.045em;margin-top:auto}
+.card h3 em{font-family:var(--accent);font-weight:500;font-style:italic}
+.card .what{font-family:var(--mono);font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;margin-top:.7rem}
+.card .q{font-family:var(--accent);font-style:italic;font-size:clamp(1.15rem,1.7vw,1.6rem);line-height:1.2;margin-top:1rem;max-width:26ch}
+.card .do{margin-top:1.1rem;padding-top:.9rem;border-top:2px dashed rgba(21,19,17,.35);font-size:.95rem;line-height:1.4;font-weight:500}
+.card .do b{font-weight:800}
+.motion .card{transform:translate(calc(var(--k,0) * 20px),calc(var(--k,0) * -20px)) rotate(calc(var(--k,0) * 3.5deg)) scale(calc(1 - var(--k,0) * .045));z-index:calc(10 - var(--k,0))}
+.motion .card.is-front{transform:none;z-index:20}
+.motion .card.is-past{transform:translate(-75vw,8vh) rotate(-28deg);opacity:0;z-index:30}
 
-.verbs{position:relative}
-.verb{position:relative;padding:10vh var(--pad);overflow:hidden}
-.verb__cap{display:flex;flex-direction:column;gap:.5rem;max-width:30ch;margin-top:2rem}
-.verb__cap .meta{color:var(--copper)}
-.verb__cap p.s{font-family:var(--serif);font-size:clamp(1.4rem,2.3vw,2.2rem);line-height:1.1}
+/* 6 ripple — one number lands per scroll */
+.s-proof .txt{max-width:min(30rem,34vw);margin-top:6vh}
+.s-proof .h{font-size:clamp(3rem,6.6vw,7.4rem)}
+.count{margin-top:1.4rem;font-family:var(--mono);font-size:.8rem;letter-spacing:.06em}
+.nums{position:absolute;inset:0;z-index:4;pointer-events:none}
+.num{position:absolute;left:var(--x);top:var(--y);background:var(--c);color:var(--ink);border:3px solid var(--ink);border-radius:22px;box-shadow:7px 7px 0 var(--cream);padding:.9rem 1.2rem 1rem;max-width:22rem;transform:rotate(var(--r))}
+.num b{display:block;font-weight:800;font-size:clamp(3rem,6.4vw,7.2rem);line-height:.85;letter-spacing:-.06em}
+.num span{display:block;margin-top:.5rem;font-weight:600;font-size:clamp(.82rem,1vw,1rem);line-height:1.3;max-width:24ch}
+.motion .num{opacity:0;transform:scale(2.1) rotate(calc(var(--r) - 24deg));transition:transform .5s cubic-bezier(.2,1.5,.4,1),opacity .2s}
+.motion .num.is-on{opacity:1;transform:rotate(var(--r))}
+.thunk{animation:thunk .35s ease}
+@keyframes thunk{20%{transform:translate(-6px,4px)}45%{transform:translate(5px,-3px)}70%{transform:translate(-2px,2px)}}
 
-.look__word{
-  position:relative;display:inline-block;font-weight:800;font-size:clamp(7rem,33vw,38rem);line-height:.78;letter-spacing:-.07em;
-  color:transparent;-webkit-text-fill-color:transparent;
-  background:url("https://images.unsplash.com/photo-1528642474498-1af0c17fd8c3?auto=format&fit=crop&w=1600&q=70") 50% 50%/cover;
-  -webkit-background-clip:text;background-clip:text;padding:0 .02em;
-}
-.look__word span{display:inline-block}
-.look__img{margin-top:2rem;aspect-ratio:16/9;overflow:hidden}
-.look__img img{width:100%;height:100%;object-fit:cover;filter:saturate(.7) contrast(1.08)}
+/* 7 tide bound */
+.s-tide{--hl:var(--sky)}
+.s-tide .txt{margin-top:8vh}
+.polaroid{position:absolute;z-index:3;right:13vw;top:13%;width:min(30vw,430px);background:var(--paper);padding:12px 12px 52px;border:2.5px solid var(--ink);box-shadow:9px 9px 0 rgba(0,0,0,.35);color:var(--ink)}
+.polaroid .ph{aspect-ratio:16/10;border:2px solid var(--ink);position:relative;
+  background:linear-gradient(to top right,transparent calc(50% - 1px),var(--ink) calc(50% - 1px),var(--ink) calc(50% + 1px),transparent calc(50% + 1px)),linear-gradient(to bottom right,transparent calc(50% - 1px),var(--ink) calc(50% - 1px),var(--ink) calc(50% + 1px),transparent calc(50% + 1px)),#E9E3D2}
+.polaroid .ph span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--paper);border:2px solid var(--ink);padding:.35rem .6rem;font-family:var(--mono);font-size:.65rem;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap}
+.polaroid figcaption{position:absolute;left:14px;right:14px;bottom:12px;display:flex;justify-content:space-between;align-items:baseline;font-family:var(--accent);font-style:italic;font-size:1.25rem}
+.polaroid figcaption small{font-family:var(--mono);font-style:normal;font-size:.62rem;text-transform:uppercase;letter-spacing:.05em}
+.rosette{position:absolute;z-index:6;right:5vw;top:calc(13% + 16vw);width:clamp(140px,13vw,200px);aspect-ratio:1}
+.rosette__c{position:absolute;inset:0;border-radius:50%;background:var(--gold);border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);display:grid;place-items:center;text-align:center;color:var(--ink);padding:14%}
+.rosette__c::before{content:'';position:absolute;inset:7px;border-radius:50%;border:2px dashed var(--ink)}
+.rosette__c b{display:block;font-family:var(--mono);font-size:.62rem;letter-spacing:.12em}
+.rosette__c strong{display:block;font-weight:800;font-size:clamp(.9rem,1.25vw,1.15rem);line-height:1;margin:.3rem 0}
+.rosette__c span{display:block;font-size:.62rem;font-weight:600;line-height:1.15}
+.rosette::before,.rosette::after{content:'';position:absolute;bottom:-26%;width:28%;height:46%;background:var(--red);border:3px solid var(--ink);z-index:-1;clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%)}
+.rosette::before{left:22%;transform:rotate(14deg)}
+.rosette::after{right:22%;transform:rotate(-14deg)}
+.ticket{position:absolute;z-index:5;right:calc(13vw + 21vw);bottom:calc(var(--river) + 30px);display:flex;background:var(--cream);color:var(--ink);border:2.5px solid var(--ink);border-radius:10px;box-shadow:4px 4px 0 var(--ink)}
+.ticket div{padding:.8rem 1.1rem .85rem 1.2rem}
+.ticket div + div{border-left:2px dashed var(--ink);padding:.8rem 1rem;display:grid;place-items:center;font-family:var(--mono);font-size:.62rem;writing-mode:vertical-rl;transform:rotate(180deg);letter-spacing:.1em}
+.ticket b{display:block;font-weight:800;font-size:1.05rem;letter-spacing:-.01em}
+.ticket small{display:block;font-family:var(--mono);font-size:.62rem;text-transform:uppercase;letter-spacing:.06em;margin-top:.2rem}
+.s-tide .t1{right:4vw;top:9%;--c:var(--lime)}
+.s-tide .t2{right:calc(13vw + 31vw);top:20%;--c:var(--pink)}
 
-.ask{display:grid;grid-template-columns:auto 1fr;gap:2rem;align-items:center}
-.ask__word{font-weight:800;font-size:clamp(5rem,22vw,24rem);line-height:.8;letter-spacing:-.06em;display:flex}
-.ask__word span{display:inline-block}
-.ask__q{font-family:var(--serif);font-style:italic;color:var(--rust);font-size:clamp(10rem,40vw,46rem);line-height:.7;display:block}
-.ask__qs{display:grid;gap:.9rem}
-.ask__qs li{font-family:var(--serif);font-size:clamp(1.4rem,2.6vw,2.5rem);line-height:1.08}
-.ask__qs li::before{content:'— ';color:var(--rust)}
+/* 8 the essence */
+.s-ess{--hl:var(--red)}
+.s-ess .txt{margin-top:8vh}
+.mag{position:absolute;z-index:3;right:14vw;top:11%;width:min(26vw,380px);aspect-ratio:3/4;background:var(--ink);color:var(--cream);border:3px solid var(--ink);box-shadow:10px 10px 0 rgba(21,19,17,.4);padding:1rem 1rem 1.1rem;display:flex;flex-direction:column;overflow:hidden}
+.mag__top{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.58rem;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
+.mag__title{font-weight:800;font-size:clamp(2.2rem,3.9vw,3.9rem);line-height:.8;letter-spacing:-.06em;margin-top:.4rem;text-transform:uppercase}
+.mag__art{flex:1;margin:.8rem 0;position:relative;border-radius:4px;overflow:hidden;
+  background:radial-gradient(circle at 30% 70%,var(--red) 0 26%,transparent 26.5%),radial-gradient(circle at 72% 38%,var(--gold) 0 22%,transparent 22.5%),radial-gradient(circle at 60% 82%,var(--sky) 0 13%,transparent 13.5%),var(--pink)}
+.mag__art::after{content:'';position:absolute;left:10%;right:10%;top:52%;height:4px;background:var(--ink);transform:rotate(-12deg)}
+.mag__lines{display:grid;gap:.15rem;font-family:var(--accent);font-style:italic;font-size:clamp(.9rem,1.2vw,1.1rem);line-height:1.05}
+.mag__note{position:absolute;right:14vw;top:calc(11% + min(26vw,380px) * 4 / 3 + 18px);z-index:3;font-family:var(--mono);font-size:.6rem;letter-spacing:.05em;text-transform:uppercase;opacity:.7}
+.ribbon{position:absolute;z-index:6;right:4vw;top:58%;background:var(--gold);color:var(--ink);border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:.7rem 1.1rem .8rem;font-weight:800;line-height:1.05;font-size:clamp(1rem,1.5vw,1.4rem)}
+.ribbon small{display:block;font-family:var(--mono);font-weight:400;font-size:.62rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:.3rem}
+.s-ess .t1{right:calc(14vw + 28vw);top:24%;--c:var(--cream)}
+.s-ess .t2{right:calc(14vw + 30vw);top:40%;--c:var(--lime)}
+.s-ess .t3{right:calc(14vw + 27vw);top:56%;--c:var(--sky)}
 
-.connect__field{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:1rem}
-.cn-frag{overflow:hidden}
-.cn-frag img{width:100%;aspect-ratio:4/5;object-fit:cover;filter:grayscale(.35) contrast(1.05)}
-.cn-svg,.net-svg{display:none}
-.connect__word{grid-column:1/-1;font-weight:800;font-size:clamp(3rem,9.5vw,11rem);line-height:.9;letter-spacing:-.04em;margin:2rem 0 0}
+/* 9 talk */
+.s-talk .txt{margin-top:6vh;max-width:min(46rem,52vw)}
+.s-talk .pre{font-family:var(--accent);font-style:italic;font-size:clamp(1.3rem,2vw,2rem)}
+.s-talk .h{font-size:clamp(3.6rem,9vw,10rem)}
+.mailrow{margin-top:2rem;display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.mail{font-weight:800;font-size:clamp(1rem,1.6vw,1.45rem);text-decoration:none;background:var(--gold);color:var(--ink);border:3px solid var(--ink);border-radius:999px;padding:.7rem 1.2rem;box-shadow:5px 5px 0 var(--ink);transition:transform .2s var(--spring),box-shadow .2s;overflow-wrap:anywhere}
+.mail:hover{transform:translate(-2px,-2px) rotate(-1.5deg);box-shadow:7px 7px 0 var(--ink)}
+.copy{font-weight:700;font-size:.85rem;background:var(--cream);color:var(--ink);border:2.5px solid var(--ink);border-radius:999px;padding:.6rem .95rem;box-shadow:3px 3px 0 var(--ink);transition:transform .2s var(--spring)}
+.copy:hover{transform:rotate(3deg)}
+.copy.done{background:var(--lime)}
+.alt{margin-top:1rem;font-family:var(--mono);font-size:.74rem;letter-spacing:.05em;text-transform:uppercase;opacity:.8}
+.s-talk .cut{height:72%;right:9vw;bottom:calc(var(--river) - 18px)}
+.s-talk .l1{right:calc(9vw + 12vw);top:30%;--c:var(--cream)}
+.s-talk .l2{right:3vw;top:24%;--c:var(--pink)}
+.s-talk .l3{right:calc(9vw + 13vw);top:44%;--c:var(--gold)}
+.s-talk .l4{right:2vw;top:50%;--c:var(--lime)}
+.s-talk .b1{right:calc(9vw + 4vw);top:12%}
+.foot{position:absolute;left:var(--pad);bottom:calc(var(--river) + 14px);font-family:var(--mono);font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;opacity:.8;z-index:6}
 
-.tell__comp{display:grid;grid-template-columns:1.1fr .9fr;gap:1.4rem;align-items:end}
-.tell__word{font-family:var(--serif);font-style:italic;font-size:clamp(6rem,24vw,26rem);line-height:.78;letter-spacing:-.04em;color:var(--off)}
-.tell__word span{color:var(--rust)}
-.tell__img{overflow:hidden}
-.tell__img img{width:100%;height:100%;object-fit:cover;filter:saturate(.8) contrast(1.04) sepia(.08)}
-.tell__i1{aspect-ratio:4/5}
-.tell__i2{aspect-ratio:3/2}
-.tell__i3{aspect-ratio:1}
-.tell__sent{font-family:var(--serif);font-size:clamp(1.5rem,2.6vw,2.6rem);line-height:1.08;max-width:20ch}
-.tell__sent em{color:var(--copper)}
-.verbs__index{display:none}
+/* the river and the ferry */
+.river{position:fixed;left:0;right:0;bottom:0;height:var(--river);z-index:50;pointer-events:none;color:var(--fg);transition:color .5s}
+.waves{position:absolute;left:-120px;right:-120px;bottom:0;height:44px;background:currentColor;opacity:.2;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='44'%3E%3Cpath d='M0 14 Q30 2 60 14 T120 14 V44 H0Z'/%3E%3C/svg%3E") repeat-x 0 0/120px 44px;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='44'%3E%3Cpath d='M0 14 Q30 2 60 14 T120 14 V44 H0Z'/%3E%3C/svg%3E") repeat-x 0 0/120px 44px}
+.waves--b{opacity:.12;height:54px;animation:drift 9s linear infinite reverse}
+.waves--f{z-index:3;height:30px;opacity:.28;animation:drift 6s linear infinite}
+@keyframes drift{to{transform:translateX(120px)}}
+.stop{position:absolute;bottom:30px;left:calc(var(--f) * (100vw - 200px) + 100px);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;z-index:1}
+.stop span{font-family:var(--mono);font-size:.62rem;letter-spacing:.06em;text-transform:uppercase;background:var(--cream);color:var(--ink);border:2px solid var(--ink);border-radius:6px;padding:.22rem .45rem;white-space:nowrap;transition:background-color .3s,transform .3s var(--spring)}
+.stop::after{content:'';width:2px;height:18px;background:var(--ink)}
+.stop.here span{background:var(--gold);transform:translateY(-4px) rotate(-4deg)}
+.ferry{position:absolute;bottom:8px;left:calc(var(--p,0) * (100vw - 200px) + 25px);width:150px;z-index:2;transition:left .9s cubic-bezier(.45,.05,.25,1)}
+.ferry__in{position:relative;animation:bob 3.2s ease-in-out infinite;transform-origin:50% 90%}
+.ferry__flip{position:relative;transition:transform .4s ease}
+.ferry.back .ferry__flip{transform:scaleX(-1)}
+.ferry svg{display:block;width:100%;height:auto;position:relative}
+.rider{position:absolute;left:14px;bottom:31px;height:62px;width:auto;filter:drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff) drop-shadow(0 -1.5px 0 #fff)}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-4px) rotate(1.2deg)}}
 
-/* =========================================================
-   6. SCENE 04 — TURNING IDEAS INTO STORIES
-   ========================================================= */
-.craft{position:relative}
-.craft__open{padding:26vh var(--pad) 14vh}
-.craft__open .meta{opacity:.65;margin-bottom:2rem}
-.statement{font-family:var(--serif);font-weight:400;font-size:clamp(2.4rem,6.4vw,7.6rem);line-height:.98;letter-spacing:-.02em;max-width:15ch}
-.statement em{color:var(--rust)}
-.statement .ml:nth-child(n+3)>span{padding-left:clamp(1.5rem,10vw,12rem)}
+/* no motion: everything visible, in order */
+html:not(.motion) .scene{height:auto;min-height:100vh}
+html:not(.motion) .snap{display:none}
+html:not(.motion) .stage{position:relative;height:auto;min-height:100vh;padding-bottom:calc(var(--river) + 40px)}
+html:not(.motion) .card{position:relative;inset:auto;margin-bottom:1.2rem}
+html:not(.motion) .deck{position:relative;right:auto;top:auto;width:auto;height:auto;margin-top:2rem}
+html:not(.motion) .nums{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1.4rem;margin-top:2rem}
+html:not(.motion) .num{position:relative;left:auto;top:auto}
+html:not(.motion) .waves,html:not(.motion) .ferry__in,html:not(.motion) .hint i{animation:none}
 
-.caps{position:relative;padding:0 var(--pad) 10vh}
-.caps__bg{position:absolute;inset:0;z-index:-1;background:transparent}
-.caps__left{padding-bottom:3rem}
-.caps__head{font-weight:800;text-transform:uppercase;font-size:clamp(2.4rem,5.4vw,6.2rem);line-height:.88;letter-spacing:-.045em}
-.caps__head em{display:block;text-transform:none;color:var(--rust);font-size:1.08em;letter-spacing:-.02em;line-height:.95}
-.caps__list{display:none}
-.caps__count{display:none}
-.caps__right{display:grid;gap:9vh}
-.cap{display:grid;gap:1.6rem}
-.cap__k{display:flex;gap:1rem;align-items:baseline;font-family:var(--mono);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase}
-.cap__n{color:var(--rust);font-weight:700}
-.cap__t{font-weight:700;font-size:clamp(1.5rem,2.5vw,2.4rem);line-height:1.1;letter-spacing:-.02em;margin-top:.6rem}
-.cap__q{font-family:var(--serif);font-style:italic;font-size:clamp(1.7rem,3.2vw,3.4rem);line-height:1.04;letter-spacing:-.015em;margin-top:1.2rem;max-width:17ch}
-.cap__note{margin-top:1.6rem;max-width:40ch;font-size:.95rem;line-height:1.55;opacity:.82;border-top:1px solid currentColor;padding-top:1rem;border-color:rgba(41,41,35,.22)}
-.cap__note b{font-family:var(--mono);font-weight:400;font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;display:block;margin-bottom:.4rem;color:var(--rust)}
-.cap__fig{overflow:hidden;position:relative}
-.cap__fig img{width:100%;height:100%;object-fit:cover;filter:saturate(.8) contrast(1.03) sepia(.06)}
-.cap--voice .cap__fig{aspect-ratio:4/5;max-height:76vh}
-.cap--words .cap__fig{aspect-ratio:4/3;max-width:22rem}
-.cap--questions .cap__fig{aspect-ratio:16/9}
-.cap--bigger .cap__fig{aspect-ratio:3/2}
-.draft{font-size:clamp(1rem,1.5vw,1.35rem);display:grid;gap:1.1rem;max-width:34rem}
-.draft p{line-height:1.35}
-.draft del{text-decoration:none;color:rgba(41,41,35,.55);background:linear-gradient(var(--rust),var(--rust)) 0 58%/var(--strike,100%) 2px no-repeat}
-.draft ins{text-decoration:none;display:block;font-family:var(--serif);font-style:italic;font-size:1.55em;line-height:1.05;color:var(--ink);margin-top:.15rem}
-.draft ins::before{content:'→ ';color:var(--rust);font-style:normal;font-family:var(--mono);font-size:.55em;vertical-align:.25em}
-.brief{background:#FBF8F1;color:var(--ink);padding:1.4rem 1.5rem;max-width:30rem;box-shadow:0 20px 40px -28px rgba(41,41,35,.5)}
-.brief .meta{color:var(--rust);margin-bottom:.9rem}
-.brief ol{counter-reset:q;display:grid;gap:.55rem}
-.brief li{counter-increment:q;display:flex;gap:.8rem;font-size:.98rem;line-height:1.35}
-.brief li::before{content:counter(q,decimal-leading-zero);font:400 .7rem/1.9 var(--mono);color:var(--rust)}
-.chain{display:flex;flex-wrap:wrap;gap:.35rem .9rem;font-family:var(--serif);font-size:clamp(1.3rem,2.1vw,2rem);line-height:1.15}
-.chain span:not(:last-child)::after{content:' /';color:var(--rust);font-family:var(--mono);font-size:.6em;margin-left:.6rem}
-
-.toolkit{padding:6vh 0 18vh;overflow:hidden}
-.toolkit .meta{padding-inline:var(--pad);opacity:.65;margin-bottom:1.4rem}
-.toolkit__row{display:flex;gap:2.4rem;white-space:nowrap;font-family:var(--serif);font-size:clamp(2rem,5vw,5.6rem);line-height:1;padding-inline:var(--pad);width:max-content}
-.toolkit__row span:nth-child(even){font-style:italic;color:var(--rust)}
-
-/* =========================================================
-   7. SCENE 05 — THE RIPPLE EFFECT
-   ========================================================= */
-.impact{position:relative;color:var(--off)}
-.impact__intro{padding:28vh var(--pad) 24vh}
-.impact__intro .meta{opacity:.75;margin-bottom:2rem}
-.impact__intro h2{font-weight:800;font-size:clamp(2.1rem,5.6vw,6.6rem);line-height:.96;letter-spacing:-.045em;max-width:17ch}
-.impact__intro h2 em{display:block;color:var(--black);font-size:1.12em;letter-spacing:-.025em;line-height:.96;margin-top:.25em}
-.impact__stage{position:relative;padding:12vh var(--pad);display:grid;gap:12vh}
-.stat{position:relative}
-.stat__k{color:var(--copper);margin-bottom:1rem}
-.stat__num{font-weight:800;font-size:clamp(5rem,20vw,23rem);line-height:.8;letter-spacing:-.065em;white-space:nowrap}
-.stat__num .ch{display:inline-block}
-.stat__num .acc{color:var(--rust)}
-.stat__desc{font-family:var(--serif);font-size:clamp(1.4rem,2.4vw,2.4rem);line-height:1.1;max-width:22ch;margin-top:1.6rem}
-.stat__desc em{color:var(--copper)}
-.net-layer{display:none}
-.impact__also{display:grid;gap:.9rem;border-top:1px solid rgba(240,233,220,.2);padding-top:2rem}
-.impact__also li{font-family:var(--serif);font-size:clamp(1.3rem,2vw,2rem);line-height:1.15}
-.impact__also li::before{content:'○  ';color:var(--rust);font-family:var(--mono);font-size:.6em;vertical-align:.2em}
-.impact__final{display:none}
-
-/* =========================================================
-   8. SCENE 06 — THE STORIES THAT REMAIN
-   ========================================================= */
-.work{position:relative;color:var(--off)}
-.work__open{padding:26vh var(--pad) 14vh;display:grid;gap:2rem}
-.work__open .meta{opacity:.65}
-.work__open .display em{color:var(--copper)}
-.work__sub{max-width:34ch;opacity:.72}
-
-.tide{position:relative;padding:0 var(--pad) 12vh}
-.tide__media{position:relative;aspect-ratio:16/9;overflow:hidden;background:#0b0c0a}
-.tide__media img{width:100%;height:100%;object-fit:cover;filter:saturate(.7) contrast(1.1) brightness(.85)}
-.tide__shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,19,16,.35),rgba(17,19,16,0) 30%,rgba(17,19,16,.2) 55%,rgba(17,19,16,.92));opacity:.5}
-.tide__hud{position:absolute;inset:1rem;display:flex;justify-content:space-between;align-items:flex-start;font:400 .6rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--off);pointer-events:none}
-.tide__hud .rec::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--rust);margin-right:.5rem}
-.tide__title{font-weight:800;text-transform:uppercase;font-size:clamp(4rem,16vw,19rem);line-height:.8;letter-spacing:-.06em;white-space:nowrap;margin:2.5rem 0 2rem}
-.tide__title em{text-transform:none;font-size:1.04em;letter-spacing:-.03em;color:var(--copper)}
-.motion .tide__title em{color:inherit}
-.tide__info{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:2rem 3rem}
-.facts{display:grid;gap:.9rem}
-.facts div{display:grid;gap:.2rem;border-top:1px solid rgba(240,233,220,.18);padding-top:.7rem}
-.facts dt{font-family:var(--mono);font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;opacity:.6}
-.facts dd{margin:0;font-weight:500}
-.proj__desc{font-family:var(--serif);font-size:clamp(1.5rem,2.3vw,2.3rem);line-height:1.1}
-.proj__more{margin-top:1rem;font-size:.95rem;opacity:.78;max-width:42ch}
-.recog{display:grid;gap:.8rem}
-.recog li{display:grid;grid-template-columns:auto 1fr;gap:.8rem;align-items:baseline;font-size:.98rem;line-height:1.35}
-.recog li span{font-family:var(--mono);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--copper);min-width:5.6rem}
-.recog li strong{font-weight:700}
-.explore{display:inline-flex;align-items:center;gap:.6rem;margin-top:1.6rem;font-family:var(--ui);font-weight:500;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;padding:.9rem 1.2rem;border:1px solid currentColor;border-radius:999px;transition:background-color .25s,color .25s}
-.explore:hover{background:var(--off);color:var(--black)}
-.explore small{font-family:var(--mono);font-size:.55rem;letter-spacing:.12em;opacity:.65;text-transform:uppercase}
-.essence .explore:hover{background:var(--ink);color:var(--cream)}
-
-.essence{position:relative;color:var(--ink);padding:16vh var(--pad);display:grid;gap:3rem}
-.essence__title{font-family:var(--serif);font-style:italic;font-size:clamp(4rem,15vw,18rem);line-height:.8;letter-spacing:-.04em;white-space:nowrap}
-.essence__title span{font-style:normal;font-family:var(--sans);font-weight:800;font-size:.22em;letter-spacing:.02em;text-transform:uppercase;vertical-align:top;margin-right:.4em;color:var(--rust)}
-.essence__body{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:3rem;align-items:center}
-.book{position:relative;width:min(80vw,380px);aspect-ratio:3/4;perspective:1800px;margin-inline:auto}
-.book__inner{position:absolute;inset:0;transform-style:preserve-3d}
-.book__page{position:absolute;inset:0;background:#FBF8F1;box-shadow:0 30px 60px -30px rgba(41,41,35,.5);padding:8% 9%;display:flex;flex-direction:column;justify-content:space-between;color:var(--ink)}
-.book__page .meta{color:var(--rust)}
-.book__page h4{font-family:var(--serif);font-weight:400;font-size:clamp(1.6rem,2.6vw,2.4rem);line-height:1}
-.book__page ul{display:grid;gap:.35rem;font-family:var(--serif);font-size:clamp(1.05rem,1.5vw,1.4rem);font-style:italic}
-.book__page ul li{border-top:1px solid rgba(41,41,35,.16);padding-top:.35rem}
-.book__cover{position:absolute;inset:0;transform-origin:left center;transform-style:preserve-3d}
-.book__front,.book__back{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.book__front{background:var(--ink);color:var(--cream);overflow:hidden;display:flex;flex-direction:column;box-shadow:0 30px 60px -30px rgba(17,19,16,.65)}
-.book__back{transform:rotateY(180deg);background:#efe8da;padding:10%;display:flex;flex-direction:column;justify-content:flex-end;gap:.6rem}
-.book__back p{font-family:var(--serif);font-style:italic;font-size:1.25rem;line-height:1.15}
-.cover__mast{font-family:var(--sans);font-weight:800;text-transform:uppercase;letter-spacing:-.06em;font-size:clamp(1.7rem,3.3vw,3.3rem);line-height:.82;padding:7% 7% 0}
-.cover__mast small{display:flex;justify-content:space-between;font-family:var(--mono);font-weight:400;font-size:.5rem;letter-spacing:.16em;margin-bottom:.7rem;opacity:.8}
-.cover__img{flex:1;margin:5% 7%;position:relative;overflow:hidden}
-.cover__img img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.15) brightness(.95);mix-blend-mode:luminosity}
-.cover__img::before{content:'';position:absolute;inset:0;background:var(--rust);mix-blend-mode:multiply;opacity:.75;z-index:1}
-.cover__lines{padding:0 7% 7%;font-family:var(--serif);font-size:clamp(.95rem,1.3vw,1.2rem);line-height:1.05;display:grid;gap:.15rem}
-.cover__lines em{color:var(--copper);font-size:1.3em}
-.book .temp-tag{position:absolute;left:0;bottom:-1.8rem;font:400 .55rem var(--mono);letter-spacing:.14em;text-transform:uppercase;opacity:.6;white-space:nowrap}
-.essence__info{display:grid;gap:1.8rem;max-width:36rem}
-.essence .facts div{border-color:rgba(41,41,35,.2)}
-.essence .recog li span{color:var(--rust)}
-
-/* =========================================================
-   9. SCENE 07 — THE NEXT CHAPTER
-   ========================================================= */
-.contact{position:relative;color:var(--ink)}
-.contact__grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(2rem,6vw,7rem);align-items:center;padding-top:22vh;padding-bottom:16vh}
-.contact__portrait{position:relative;aspect-ratio:3/4;max-height:84vh;overflow:hidden}
-.contact__portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;filter:saturate(.88) sepia(.08) contrast(1.02)}
-.contact__portrait figcaption{position:absolute;left:.8rem;bottom:.7rem;color:var(--off);opacity:.85}
-.contact__text .meta{opacity:.6;margin-bottom:2rem}
-.contact h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.4rem,5.4vw,6.4rem);line-height:.96;letter-spacing:-.02em}
-.contact__q{font-family:var(--serif);font-style:italic;color:var(--rust);font-size:clamp(4.2rem,12vw,14rem);line-height:.85;letter-spacing:-.04em;margin:.12em 0 .3em;transform-origin:0 80%}
-.contact__sup{font-size:clamp(1.05rem,1.35vw,1.25rem);max-width:36ch;line-height:1.55;opacity:.86}
-.cta{display:inline-flex;align-items:center;gap:.9rem;margin-top:2.6rem;font-weight:800;font-size:clamp(1rem,1.7vw,1.5rem);letter-spacing:.01em;text-transform:uppercase;text-decoration:none;position:relative;padding-bottom:.5rem}
-.cta::after{content:'';position:absolute;left:0;right:0;bottom:0;height:2px;background:currentColor;transform-origin:left;transition:transform .3s var(--ease)}
-.cta:hover::after{transform:scaleX(.3)}
-.cta .arr{display:inline-grid;place-items:center;width:2.4em;height:2.4em;border-radius:50%;background:var(--rust);color:var(--off);transition:transform .3s var(--ease)}
-.cta:hover .arr{transform:rotate(45deg)}
-.contact__links{display:flex;flex-wrap:wrap;gap:.8rem 2.2rem;margin-top:2.6rem}
-.contact__links a{text-decoration:none;display:inline-flex;flex-direction:column;gap:.2rem}
-.contact__links a span:last-child{font-weight:500;border-bottom:1px solid rgba(41,41,35,.3);padding-bottom:.15rem;transition:border-color .25s}
-.contact__links a:hover span:last-child{border-color:var(--rust)}
-.contact__links .meta{opacity:.55}
-.contact__langs{margin-top:2.4rem;opacity:.6}
-.foot{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;padding:1.6rem var(--pad) 2rem;border-top:1px solid rgba(41,41,35,.18);font-family:var(--sans);font-weight:800;font-size:clamp(.72rem,1vw,.85rem);letter-spacing:.04em;text-transform:uppercase}
-.foot p:nth-child(2){text-align:center}
-.foot p:nth-child(3){text-align:right}
-
-/* placeholder links */
-[data-placeholder]{cursor:not-allowed}
-.toast{position:fixed;left:50%;bottom:1.6rem;transform:translate(-50%,1rem);z-index:210;background:var(--black);color:var(--off);font:400 .66rem var(--mono);letter-spacing:.14em;text-transform:uppercase;padding:.8rem 1.1rem;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s var(--ease)}
-.toast.is-on{opacity:1;transform:translate(-50%,0)}
-
-/* =========================================================
-   10. MOTION LAYOUTS (only when GSAP runs and motion is allowed)
-   ========================================================= */
-.motion .opening__stage{display:block;height:100vh;min-height:0;padding:0}
-.motion .opening__media{position:absolute;top:0;bottom:0;left:40vw;right:0;height:auto;clip-path:inset(16vh 18vw 74vh 18vw);will-change:clip-path}
-.motion .opening__media img{transform:scale(1.3);transform-origin:50% 30%;opacity:0}
-.motion .opening__frame{display:block;position:absolute;left:calc(40vw + 17vw);right:17vw;top:10vh;bottom:16vh;pointer-events:none;z-index:1;opacity:0}
-.opening__frame i{position:absolute;width:18px;height:18px;border-color:var(--off);border-style:solid;opacity:.75}
-.opening__frame i:nth-child(1){left:-10px;top:-10px;border-width:1px 0 0 1px}
-.opening__frame i:nth-child(2){right:-10px;top:-10px;border-width:1px 1px 0 0}
-.opening__frame i:nth-child(3){left:-10px;bottom:-10px;border-width:0 0 1px 1px}
-.opening__frame i:nth-child(4){right:-10px;bottom:-10px;border-width:0 1px 1px 0}
-.motion .opening__meta{position:absolute;left:var(--pad);top:21vh}
-.motion .opening__title{position:absolute;left:var(--pad);bottom:17vh;margin:0}
-.motion .opening__title .ln>*{transform:translateY(110%)}
-.motion .opening__line{position:absolute;left:var(--pad);bottom:7.5vh;opacity:0}
-.motion .opening__cue{position:absolute;left:var(--pad);bottom:2.2rem;opacity:0}
-.motion .opening__index{display:block;position:absolute;right:var(--pad);bottom:2.2rem;opacity:.6;z-index:2}
-
-.motion .listen{height:100vh;padding:0;display:block;overflow:hidden}
-.motion .listen__photos{position:absolute;inset:0;display:block}
-.motion .frag{position:absolute;width:var(--w);left:var(--x);top:var(--y)}
-.motion .listen__notes{display:block;position:absolute;inset:0;pointer-events:none}
-.motion .listen__notes .note{position:absolute;left:var(--x);top:var(--y)}
-.motion .listen__line{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;width:min(88vw,60rem);max-width:none;z-index:4}
-.motion .listen__big{max-width:10ch;margin-inline:auto}
-.motion .listen__big{font-size:clamp(2.6rem,7.2vw,8.6rem)}
-
-.motion .persp .strike{--s:0}
-
-.motion .verbs{height:100vh;overflow:hidden}
-.motion .verb{position:absolute;inset:0;padding:0;display:grid;place-items:center}
-.motion .verb__cap{position:absolute;left:var(--pad);bottom:9vh;margin:0;z-index:5}
-.motion .look__img{position:absolute;inset:0;margin:0;aspect-ratio:auto;opacity:0;z-index:1}
-.motion .look__img::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(17,19,16,.85),rgba(17,19,16,.1) 55%)}
-.motion .look__word{z-index:2;will-change:transform}
-.motion .ask{display:block}
-.motion .ask__word{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
-.motion .ask__q{position:absolute;left:50%;top:50%;transform:translate(-62%,-52%)}
-.motion .ask__qs{position:absolute;right:var(--pad);top:50%;transform:translateY(-50%);width:min(36vw,30rem)}
-.motion .connect__field{display:block;position:absolute;inset:0}
-.motion .cn-frag{position:absolute;left:var(--x);top:var(--y);width:var(--w);transform:translate(-50%,-50%);z-index:2;box-shadow:0 30px 60px -30px #000}
-.motion .cn-svg{display:block;position:absolute;inset:0;width:100%;height:100%;z-index:1}
-.cn-svg line,.net-svg line{stroke:var(--rust);stroke-width:1;fill:none}
-.motion .connect__word{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;z-index:3;white-space:nowrap;mix-blend-mode:difference;color:var(--off)}
-.motion .tell__comp{display:block;position:absolute;inset:0}
-.motion .tell__word{position:absolute;left:var(--pad);bottom:7vh;z-index:3}
-.motion .tell__img{position:absolute}
-.motion .tell__i1{right:var(--pad);top:13vh;width:24vw;aspect-ratio:4/5}
-.motion .tell__i2{left:30vw;top:11vh;width:22vw;aspect-ratio:3/2}
-.motion .tell__i3{right:31vw;top:47vh;width:13vw;aspect-ratio:1}
-.motion .tell__sent{position:absolute;right:var(--pad);bottom:11vh;width:min(32vw,26rem)}
-.motion .verb--tell .verb__cap{bottom:auto;top:14vh}
-.motion .verbs__index{display:flex;flex-direction:column;gap:.5rem;position:absolute;right:calc(var(--pad) + 1.6rem);top:50%;transform:translateY(-50%);z-index:6;text-align:right}
-.verbs__index span{font:400 .62rem var(--mono);letter-spacing:.16em;text-transform:uppercase;opacity:.35;transition:opacity .3s,color .3s}
-.verbs__index span.is-active{opacity:1;color:var(--rust)}
-
-.motion .impact__stage{height:100vh;padding:0;display:block;overflow:hidden}
-.motion .stat{position:absolute;inset:0;display:grid;place-items:center;align-content:center}
-.motion .stat__k{position:absolute;left:var(--pad);top:16vh;margin:0}
-.motion .stat__desc{position:absolute;left:50%;bottom:9vh;transform:translateX(-50%);margin:0;text-align:center;width:min(86vw,24ch);max-width:none}
-.motion .net-layer{display:block;position:absolute;inset:0}
-.motion .net-svg{display:block;position:absolute;inset:0;width:100%;height:100%}
-.ring{position:absolute;left:50%;top:50%;border:1px solid var(--rust);border-radius:50%;transform:translate(-50%,-50%) scale(0);opacity:.6}
-.ring:nth-child(1){width:26vmin;height:26vmin}
-.ring:nth-child(2){width:52vmin;height:52vmin;opacity:.4}
-.ring:nth-child(3){width:84vmin;height:84vmin;opacity:.22}
-.node{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);text-align:center;opacity:0;white-space:nowrap;background:var(--black);padding:.5rem .8rem}
-.node__num{display:block;font-weight:800;font-size:clamp(1.5rem,3.4vw,3.6rem);line-height:1;letter-spacing:-.04em}
-.node__lbl{display:block;margin-top:.4rem;opacity:.7}
-.node--soft .node__num{font-family:var(--serif);font-weight:400;font-style:italic;font-size:clamp(1.1rem,2vw,1.9rem);letter-spacing:-.01em;color:var(--copper)}
-.node--core .node__num{font-family:var(--serif);font-weight:400;font-style:italic;font-size:clamp(1.6rem,3.2vw,3.2rem);color:var(--off);letter-spacing:-.01em}
-.motion .impact__also{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.motion .impact__final{display:block;position:absolute;left:var(--pad);bottom:6vh;opacity:0}
-
-.motion .tide{height:100vh;padding:0;overflow:hidden}
-.motion .tide__media{position:absolute;inset:0;aspect-ratio:auto;clip-path:inset(26vh 30vw 26vh 30vw)}
-.motion .tide__media img{transform:scale(1.45)}
-.motion .tide__title{position:absolute;left:var(--pad);top:30vh;margin:0;z-index:3;mix-blend-mode:difference;color:var(--off)}
-.motion .tide__info{position:absolute;left:var(--pad);right:var(--pad);bottom:7vh;z-index:4;align-items:end}
-
-.motion .essence{height:100vh;padding:0 var(--pad) 8vh;overflow:hidden;align-content:end}
-.motion .essence__title{position:absolute;left:var(--pad);top:10vh;z-index:0}
-@media (min-width:900px){.motion .book{width:min(28vw,360px)}}
-
-.motion .contact__portrait{clip-path:inset(10% 14% 10% 14%)}
-.motion .contact__portrait img{transform:scale(1.18)}
-
-/* =========================================================
-   11. DESKTOP-ONLY MOTION (≥ 900px)
-   ========================================================= */
-@media (min-width:900px){
-  .motion .journey{height:100vh;padding:0;overflow:hidden}
-  .motion .journey__track{flex-direction:row;align-items:center;height:100%;gap:6vw;width:max-content;padding:0 12vw 0 var(--pad)}
-  .motion .journey__line{left:0;right:0;top:50%;bottom:auto;height:1px;width:auto}
-  .motion .journey__fill{transform-origin:left}
-  .motion .jt-intro{width:min(36vw,34rem);flex:none}
-  .motion .slip{width:min(24vw,23rem);flex:none}
-  .motion .slip:nth-of-type(odd){margin-top:-22vh}
-  .motion .slip:nth-of-type(even){margin-top:22vh}
-  .motion .jt-end{flex:none;width:26vw}
-
-  .motion .caps{height:100vh;padding:0;display:grid;grid-template-columns:36% 64%;overflow:hidden}
-  .motion .caps__left{padding:16vh 3vw 8vh var(--pad);display:flex;flex-direction:column;justify-content:space-between}
-  .motion .caps__list{display:grid;gap:.5rem;margin-top:auto}
-  .caps__list li{display:flex;gap:1rem;align-items:center;font-family:var(--mono);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;opacity:.4;transition:opacity .3s}
-  .caps__list li::before{content:'';width:0;height:1px;background:var(--rust);transition:width .4s var(--ease)}
-  .caps__list li.is-active{opacity:1}
-  .caps__list li.is-active::before{width:2.2rem}
-  .motion .caps__count{display:block;margin-top:1.6rem;font-family:var(--serif);font-size:3rem;line-height:1}
-  .caps__count .cur{color:var(--rust)}
-  .motion .caps__right{position:relative;display:block}
-  .motion .cap{position:absolute;inset:0;padding:13vh var(--pad) 8vh 0;gap:0}
-  .motion .cap--voice{grid-template-columns:1fr 1fr;gap:3vw;align-items:end}
-  .motion .cap--voice .cap__fig{height:74vh;max-height:none;aspect-ratio:auto}
-  .motion .cap--words{grid-template-columns:1.25fr .75fr;grid-template-rows:auto 1fr;gap:2vh 3vw;align-content:start}
-  .motion .cap--words .cap__text{grid-column:1/-1}
-  .motion .cap--words .cap__q{max-width:24ch}
-  .motion .cap--words .draft{align-self:start}
-  .motion .cap--words .cap__fig{align-self:end;transform:rotate(2deg)}
-  .motion .cap--questions{grid-template-columns:1fr 1fr;grid-template-rows:42vh auto;gap:4vh 3vw}
-  .motion .cap--questions .cap__fig{grid-column:1/-1;aspect-ratio:auto;height:100%}
-  .motion .cap--bigger{grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;gap:3vh 3vw}
-  .motion .cap--bigger .cap__text{grid-column:1;grid-row:1/3;align-self:start;z-index:2}
-  .motion .cap--bigger .cap__fig{grid-column:2;grid-row:1/3;aspect-ratio:auto;height:60vh;align-self:end}
-  .motion .cap--bigger .chain{grid-column:1;grid-row:2;align-self:end}
-}
-
-/* =========================================================
-   12. RESPONSIVE
-   ========================================================= */
-@media (max-width:1100px){
-  .hud__chapter .hud__title{max-width:22ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-}
+/* tablet & phone */
 @media (max-width:899px){
-  .hud{grid-template-columns:auto 1fr auto;padding-top:.9rem;padding-bottom:.9rem}
-  .hud__full{display:none}.hud__short{display:inline}
-  .hud__chapter{justify-self:start;font-size:.56rem}
-  .hud__chapter .hud__title{max-width:34vw}
-  .hud__nav a:not(.hud__contact){display:none}
-  .hud__sound .lbl{display:none}
-  .rail{display:none}
-
-  .opening__stage{grid-template-columns:1fr;padding-top:6rem}
-  .opening__media{grid-column:1;grid-row:2;height:56vh}
-  .opening__title{grid-row:3}
-  .opening__line{grid-row:4}.opening__cue{grid-row:5}
-  .motion .opening__media{left:0;top:10vh;clip-path:inset(8vh 26vw 76vh 26vw)}
-  .motion .opening__frame{left:16vw;right:16vw;top:14vh;bottom:34vh}
-  .motion .opening__title{bottom:15vh;font-size:clamp(2.7rem,12.6vw,6rem)}
-  .motion .opening__meta{top:auto;bottom:calc(15vh + 3.2em + 12.6vw * 2.4);max-width:20ch;display:none}
-  .motion .opening__line{bottom:8vh;font-size:clamp(1.15rem,4.6vw,1.6rem);max-width:22ch}
-  .motion .opening__index{display:none}
-  .opening__shade{background:linear-gradient(180deg,rgba(17,19,16,.6) 0%,rgba(17,19,16,0) 20%,rgba(17,19,16,0) 40%,rgba(17,19,16,.92) 82%)}
-
-  .motion .frag{width:calc(var(--w) * 2)}
-  .motion .listen__notes .note{font-size:1.15rem}
-
-  .verb{padding:10vh var(--pad)}
-  .ask{grid-template-columns:1fr}
-  .motion .ask__qs{left:var(--pad);right:var(--pad);top:auto;bottom:20vh;transform:none;width:auto}
-  .motion .ask__q{transform:translate(-50%,-70%)}
-  .motion .ask__word{top:38%}
-  .ask__qs li{font-size:1.25rem}
-  .motion .cn-frag{width:calc(var(--w) * 2.1)}
-  .motion .tell__i1{width:46vw;top:13vh}
-  .motion .tell__i2{left:var(--pad);top:22vh;width:40vw}
-  .motion .tell__i3{right:auto;left:38vw;top:42vh;width:26vw}
-  .motion .tell__sent{left:var(--pad);right:var(--pad);width:auto;bottom:auto;top:62vh}
-  .motion .tell__word{bottom:6vh}
-  .motion .verb--tell .verb__cap{display:none}
-  .motion .verb__cap{bottom:6vh;right:var(--pad)}
-  .motion .verbs__index{right:auto;left:var(--pad);top:5.6rem;transform:none;flex-direction:row;gap:1rem}
-
-  .cap{gap:1.2rem}
-  .cap--voice .cap__fig{aspect-ratio:4/5}
-
-  .motion .stat__desc{bottom:13vh}
-  .motion .stat__k{top:14vh}
-  .stat__num{font-size:clamp(4rem,23vw,10rem)}
-  .node__lbl{font-size:.5rem;letter-spacing:.1em}
-  .node{padding:.3rem .4rem}
-  .node--soft{white-space:normal;max-width:30vw}
-  .node--core{white-space:normal;max-width:11ch}
-  .node--core .node__num{font-size:1.4rem}
-  .motion .frag:nth-child(1){--x:4vw!important;--y:9vh!important}
-  .motion .frag:nth-child(2){--x:66vw!important;--y:12vh!important}
-  .motion .frag:nth-child(3){--x:4vw!important;--y:68vh!important}
-  .motion .frag:nth-child(4){--x:58vw!important;--y:71vh!important}
-  .motion .frag:nth-child(5){--x:38vw!important;--y:5vh!important}
-  .motion .listen__notes .note:nth-child(1){--x:6vw!important;--y:31vh!important}
-  .motion .listen__notes .note:nth-child(2){--x:58vw!important;--y:62vh!important}
-  .motion .listen__notes .note:nth-child(3){--x:30vw!important;--y:93vh!important}
-  .node--soft .node__num{font-size:1rem}
-
-  .motion .tide__media{clip-path:inset(28vh 14vw 34vh 14vw)}
-  .motion .tide__title{top:20vh;font-size:clamp(3.4rem,19vw,8rem)}
-  .motion .tide__info{grid-template-columns:1fr;gap:1rem;bottom:4vh}
-  .motion .tide__info .facts,.motion .tide__info .proj__more{display:none}
-  .tide__info .proj__desc{font-size:1.35rem}
-
-  .motion .essence{align-content:end;padding-bottom:6vh}
-  .motion .essence__title{top:11vh;font-size:clamp(3.6rem,19vw,8rem)}
-  .essence__body{grid-template-columns:1fr;gap:2.4rem}
-  .motion .essence__body{gap:1.4rem}
-  .motion .book{width:44vw;margin:0 auto 0 8vw}
-  .motion .essence__info{gap:1rem}
-  .motion .essence__info .facts,.motion .essence__info .proj__more{display:none}
-
-  .contact__grid{grid-template-columns:1fr;padding-top:16vh}
-  .contact__portrait{max-height:62vh;width:78%}
-  .foot{grid-template-columns:1fr;text-align:left}
-  .foot p:nth-child(2),.foot p:nth-child(3){text-align:left}
+  :root{--river:84px}
+  .pills .pill:not(.pill--talk){display:none}
+  .stage{padding-top:78px}
+  .txt,.s-work .txt,.s-proof .txt,.s-talk .txt{max-width:100%;margin-top:2vh}
+  .h{font-size:clamp(2.8rem,13vw,5.6rem)}
+  .s-hello .h,.s-talk .h{font-size:clamp(3.2rem,15vw,6.4rem)}
+  .lede{font-size:1.05rem;max-width:34ch;margin-top:1rem}
+  .small{font-size:.85rem}
+  .stk{font-size:.72rem;box-shadow:3px 3px 0 var(--ink)}
+  .stk--sq{max-width:11.5rem}
+  .bubble{font-size:.78rem;max-width:10rem}
+  .cut{height:42%!important}
+  .hide-sm{display:none!important}
+  .s-hello .cut,.s-reader .cut,.s-journo .cut,.s-talk .cut{right:6vw}
+  .s-hello .b1{right:auto;left:var(--pad);top:auto;bottom:calc(var(--river) + 32%)}
+  .s-hello .t1{right:auto;left:var(--pad);top:auto;bottom:calc(var(--river) + 20%)}
+  .s-hello .t2{right:3vw;top:auto;bottom:calc(var(--river) + 40%)}
+  .s-hello .t3{right:auto;left:calc(var(--pad) + 6vw);top:auto;bottom:calc(var(--river) + 9%)}
+  .s-reader .books{width:90px;right:auto;left:var(--pad)}
+  .s-reader .t1{right:auto;left:var(--pad);top:auto;bottom:calc(var(--river) + 120px)}
+  .s-reader .t2{right:auto;left:calc(var(--pad) + 4vw);top:auto;bottom:calc(var(--river) + 170px)}
+  .s-journo .radio{width:92px;right:auto;left:var(--pad);top:auto;bottom:calc(var(--river) + 18%)}
+  .s-journo .c1{right:auto;left:var(--pad);top:auto;bottom:calc(var(--river) + 2%)}
+  .clip{width:58vw;right:auto;left:var(--pad);top:auto;bottom:calc(var(--river) + 8%);padding:.8rem .9rem 1rem}
+  .clip__h{font-size:2rem}
+  .clip__cols{display:none}
+  .s-notice .cut{right:3vw}
+  .s-notice .t1{right:auto;left:var(--pad);top:auto;bottom:calc(var(--river) + 2%)}
+  .deck{left:var(--pad);right:var(--pad);width:auto;top:auto;bottom:calc(var(--river) + 14px);height:50%}
+  .s-work .dots{display:none}
+  .card h3{font-size:2rem}
+  .card .q{font-size:1.05rem;margin-top:.6rem}
+  .card .do{font-size:.82rem;margin-top:.7rem;padding-top:.6rem}
+  .card__icon{width:52px}
+  .s-work .skipnext{margin-top:.8rem}
+  .nums .num:nth-child(1){--x:4% !important;--y:33% !important}
+  .nums .num:nth-child(2){--x:50% !important;--y:42% !important}
+  .nums .num:nth-child(3){--x:4% !important;--y:54% !important}
+  .nums .num:nth-child(4){--x:48% !important;--y:64% !important}
+  .nums .num:nth-child(5){--x:6% !important;--y:75% !important}
+  .stop:not(.here){opacity:0}
+  .num{max-width:11rem;padding:.6rem .8rem .7rem;border-radius:16px;box-shadow:4px 4px 0 var(--cream)}
+  .num b{font-size:2.6rem}
+  .num span{font-size:.72rem}
+  .polaroid{width:62vw;right:auto;left:var(--pad);top:auto;bottom:calc(var(--river) + 20%);padding:8px 8px 40px}
+  .polaroid figcaption{font-size:1rem}
+  .rosette{width:118px;right:4vw;top:auto;bottom:calc(var(--river) + 34%)}
+  .ticket{right:4vw;bottom:calc(var(--river) + 6px)}
+  .ticket b{font-size:.85rem}
+  .mag{width:44vw;right:auto;left:var(--pad);top:auto;bottom:calc(var(--river) + 8%)}
+  .mag__note{display:none}
+  .ribbon{right:4vw;top:auto;bottom:calc(var(--river) + 38%);font-size:.95rem}
+  .s-ess .t1{right:4vw;top:auto;bottom:calc(var(--river) + 24%)}
+  .s-ess .t2{right:6vw;top:auto;bottom:calc(var(--river) + 15%)}
+  .s-ess .t3{right:3vw;top:auto;bottom:calc(var(--river) + 6%)}
+  .s-talk .l1{right:auto;left:var(--pad);top:auto;bottom:calc(var(--river) + 30%)}
+  .s-talk .l2{right:auto;left:calc(var(--pad) + 4vw);top:auto;bottom:calc(var(--river) + 20%)}
+  .s-talk .l3{right:auto;left:var(--pad);top:auto;bottom:calc(var(--river) + 10%)}
+  .mailrow{margin-top:1.2rem}
+  .mail{font-size:.9rem;padding:.55rem .9rem}
+  .foot{display:none}
+  .ferry{width:112px;left:calc(var(--p,0) * (100vw - 150px) + 16px)}
+  .rider{height:46px;left:10px;bottom:23px}
+  .stop{left:calc(var(--f) * (100vw - 150px) + 72px)}
+  .stop span{font-size:.5rem}
+  .hint{bottom:calc(var(--river) + 8px)}
+  html:not(.motion) .cut{position:relative;right:auto;bottom:auto;height:auto!important;width:46vw;margin:2rem auto 0}
 }
-@media (max-width:520px){
-  .motion .tell__i3{display:none}
-  .recog li{grid-template-columns:1fr;gap:.15rem}
-}
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;scroll-behavior:auto!important}
-}
+@media (max-width:899px) and (max-height:700px){ .motion .lede{display:none} }
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to the story</a>
-<div class="grain" aria-hidden="true"></div>
+<a class="skip" href="#talk">Skip to contact</a>
+<div class="kasavu" aria-hidden="true"></div>
 
-<!-- ============ PERSISTENT NAVIGATION ============ -->
-<header class="hud">
-  <a href="#opening" class="hud__mark" data-scroll aria-label="Allan Johnson — back to the beginning">
-    <span class="hud__full">Allan Johnson.</span><span class="hud__short" aria-hidden="true">AJ.</span>
-  </a>
-  <p class="hud__chapter" aria-live="polite"><span class="hud__num">01</span><span class="hud__title">The Opening</span></p>
-  <div class="hud__right">
-    <nav class="hud__nav" aria-label="Primary">
-      <a href="#person" data-scroll>About</a>
-      <a href="#work" data-scroll>Work</a>
-      <a href="#contact" data-scroll class="hud__contact">Contact</a>
-    </nav>
-    <button class="hud__btn hud__sound" type="button" aria-pressed="false" title="Ambient room tone (off by default)">
-      <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="lbl">Sound</span><span class="sr"> — ambient room tone</span>
-    </button>
-    <button class="hud__btn hud__menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
-  </div>
-  <div class="hud__progress" aria-hidden="true"><span></span></div>
+<header class="nav">
+  <a class="logo" href="#hello" aria-label="Allan Johnson — back to the start">allan<span>.</span></a>
+  <nav class="pills" aria-label="Primary">
+    <a class="pill" href="#work">The work</a>
+    <a class="pill" href="#tide">Archive</a>
+    <a class="pill pill--talk" href="#talk">Say hi</a>
+  </nav>
 </header>
 
-<nav class="rail" aria-label="Chapter progress">
-  <div class="rail__track" aria-hidden="true"><span class="rail__fill"></span></div>
-  <ol>
-    <li><a href="#opening" data-scroll><span class="rail__lbl">01 The Opening</span></a></li>
-    <li><a href="#person" data-scroll><span class="rail__lbl">02 The Person</span></a></li>
-    <li><a href="#perspective" data-scroll><span class="rail__lbl">03 The Way He Sees</span></a></li>
-    <li><a href="#craft" data-scroll><span class="rail__lbl">04 Ideas into Stories</span></a></li>
-    <li><a href="#impact" data-scroll><span class="rail__lbl">05 The Ripple Effect</span></a></li>
-    <li><a href="#work" data-scroll><span class="rail__lbl">06 Stories that Remain</span></a></li>
-    <li><a href="#contact" data-scroll><span class="rail__lbl">07 The Next Chapter</span></a></li>
-  </ol>
-</nav>
+<main>
 
-<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Chapters">
-  <div class="menu__top">
-    <span class="meta">Contents — A story in seven chapters</span>
-    <button class="hud__btn menu__close" type="button">Close</button>
+<!-- 1 · HELLO -->
+<section class="scene s-hello" id="hello" data-bg="#0E4436" data-fg="#F7F1E1" aria-label="Hello">
+  <div class="stage">
+    <div class="txt">
+      <p class="kick pop from-l" style="--d:.05">Kochi, Kerala</p>
+      <h1 class="h split">Hi, I'm <em>Allan.</em></h1>
+      <p class="lede pop" style="--d:.55">I find the story behind the story — and help founders tell theirs.</p>
+      <p class="small pop" style="--d:.65">Journalist by training. Content Manager at KPH by day.</p>
+    </div>
+    <img class="cut pop rise" style="--d:.15" src="assets/cut-01.png" alt="Allan Johnson in a brown hoodie, smiling, leaning back with his ankles crossed" width="418" height="1183">
+    <p class="bubble b1 pop drop" style="--d:.7;--r:-3deg">Every story has <em>a story</em> behind it.</p>
+    <span class="stk t1 pop" style="--d:.85;--r:-8deg">Journalist</span>
+    <span class="stk t2 pop" style="--d:.95;--r:6deg">Ghostwriter</span>
+    <span class="stk t3 pop" style="--d:1.05;--r:-4deg">Podcast pipeline</span>
+    <span class="stk t4 pop hide-sm" style="--d:1.15;--r:5deg">4 languages · <span lang="ml">കഥ</span></span>
+    <p class="hint">Scroll — the ferry's leaving <i aria-hidden="true">↓</i></p>
   </div>
-  <ol class="menu__list">
-    <li><a href="#opening" data-scroll><span class="meta">01</span><span>The <em>opening</em></span></a></li>
-    <li><a href="#person" data-scroll><span class="meta">02</span><span>The person <em>behind the stories</em></span></a></li>
-    <li><a href="#perspective" data-scroll><span class="meta">03</span><span>The way he <em>sees the world</em></span></a></li>
-    <li><a href="#craft" data-scroll><span class="meta">04</span><span>Turning ideas <em>into stories</em></span></a></li>
-    <li><a href="#impact" data-scroll><span class="meta">05</span><span>The <em>ripple effect</em></span></a></li>
-    <li><a href="#work" data-scroll><span class="meta">06</span><span>The stories <em>that remain</em></span></a></li>
-    <li><a href="#contact" data-scroll><span class="meta">07</span><span>The <em>next chapter</em></span></a></li>
-  </ol>
-  <div class="menu__foot meta">
-    <a href="mailto:allan.work.johnson24@gmail.com">allan.work.johnson24@gmail.com</a>
-    <span>Kochi, India</span>
+</section>
+
+<!-- 2 · THE READER -->
+<section class="scene s-reader" id="reader" data-bg="#F7F1E1" data-fg="#151311" data-stop="Kollam" aria-label="The reader">
+  <div class="stage">
+    <div class="txt">
+      <p class="kick pop from-l">Stop 01 — Kollam</p>
+      <h2 class="h split">The <em>reader.</em></h2>
+      <p class="lede pop" style="--d:.5">It started with books. A BA in <b>English Language &amp; Literature</b> at St Stephen's College, Kollam.</p>
+      <p class="small pop" style="--d:.6">Every sentence, it turns out, has someone behind it.</p>
+    </div>
+    <img class="cut pop rise" style="--d:.15" src="assets/cut-05.png" alt="Allan in a peach t-shirt, hands on his hips" loading="lazy" width="379" height="1155">
+    <div class="svgst books pop drop" style="--d:.7;--r:-4deg" aria-hidden="true">
+      <svg viewBox="0 0 160 120"><g stroke="#151311" stroke-width="4" stroke-linejoin="round">
+        <rect x="14" y="84" width="132" height="28" rx="4" fill="#CC4A2E"/><path d="M30 84v28M130 84v28" fill="none"/>
+        <rect x="24" y="54" width="116" height="30" rx="4" fill="#9FD3E6" transform="rotate(-4 82 69)"/>
+        <rect x="30" y="26" width="104" height="28" rx="4" fill="#EDB847" transform="rotate(3 82 40)"/>
+        <path d="M44 34h40M44 42h26" fill="none" transform="rotate(3 82 40)"/></g></svg>
+    </div>
+    <span class="stk t1 pop" style="--d:.8;--r:5deg">BA English</span>
+    <span class="stk t2 pop" style="--d:.9;--r:-6deg">St Stephen's College</span>
+    <span class="stk t3 pop hide-sm" style="--d:1;--r:3deg">2021 — 24</span>
   </div>
-</div>
+</section>
 
-<main id="main">
+<!-- 3 · THE JOURNALIST -->
+<section class="scene s-journo" id="journalist" data-bg="#CC4A2E" data-fg="#F7F1E1" data-stop="Thevara" aria-label="The journalist">
+  <div class="stage">
+    <div class="txt">
+      <p class="kick pop from-l">Stop 02 — Thevara, Kochi</p>
+      <h2 class="h split">The <em>journalist.</em></h2>
+      <p class="lede pop" style="--d:.5">Then I learned to ask. An MA in <b>Journalism &amp; Mass Communication</b> at Sacred Heart College, Thevara.</p>
+    </div>
+    <img class="cut pop rise" style="--d:.15" src="assets/cut-03.png" alt="Allan mid-laugh in an olive jacket, one hand out as if mid-sentence" loading="lazy" width="416" height="1078">
+    <div class="svgst radio pop drop" style="--d:.6;--r:6deg" aria-hidden="true">
+      <svg viewBox="0 0 140 110"><g stroke="#151311" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M40 30 L96 4" fill="none"/><circle cx="96" cy="4" r="4" fill="#151311"/>
+        <rect x="6" y="30" width="128" height="76" rx="16" fill="#EDB847"/>
+        <circle cx="44" cy="68" r="24" fill="#F7F1E1"/><path d="M30 60h28M28 68h32M30 76h28" fill="none"/>
+        <rect x="80" y="46" width="40" height="18" rx="4" fill="#F7F1E1"/><circle cx="90" cy="86" r="8" fill="#CC4A2E"/><circle cx="112" cy="86" r="8" fill="#9FD3E6"/></g></svg>
+    </div>
+    <p class="stk stk--sq c1 pop" style="--d:.75;--r:-3deg"><b>ON AIR · Radio Kochi</b><span>Production Intern · Apr – Jul 2025</span></p>
+    <p class="stk stk--sq c2 pop hide-sm" style="--d:.85;--r:4deg"><b>Open Digest</b><span>Content Writer &amp; Reporter Intern · Nov 2025 – Feb 2026</span></p>
+    <div class="svgst mic pop drop hide-sm" style="--d:.95;--r:-10deg" aria-hidden="true">
+      <svg viewBox="0 0 60 120"><g stroke="#151311" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+        <rect x="12" y="4" width="36" height="58" rx="18" fill="#F7F1E1"/><path d="M14 26h32M14 38h32" fill="none"/>
+        <path d="M6 44c0 20 48 20 48 0" fill="none"/><path d="M30 64v40M14 112h32" fill="none"/></g></svg>
+    </div>
+    <span class="stk t1 pop hide-sm" style="--d:1;--r:-5deg">MA Journalism · 2024 – 26</span>
+  </div>
+</section>
 
-<!-- ============ SCENE 01 — THE OPENING ============ -->
-<section id="opening" class="opening" data-chapter="01" data-title="The Opening" data-bg="#111310" data-fg="#F0E9DC">
-  <div class="opening__stage">
-    <figure class="opening__media">
-      <!-- Portrait of Allan (supplied photo). Replace with a higher-resolution portrait when available. -->
-      <img src="assets/allan-01.jpg" width="720" height="1280" alt="Allan Johnson leaning against a pale corridor wall, smiling, in a brown hoodie" fetchpriority="high" decoding="async">
-      <div class="opening__shade"></div>
+<!-- 4 · THE NOTICER -->
+<section class="scene s-notice" id="noticer" data-bg="#EDB847" data-fg="#151311" data-stop="Kochi" aria-label="The noticer">
+  <div class="stage">
+    <div class="txt">
+      <p class="kick pop from-l">Stop 03 — Kochi</p>
+      <h2 class="h split">The <em>noticer.</em></h2>
+      <p class="lede pop" style="--d:.5">Some stories you find before anyone else does. I broke the <b>first media story on Plenti</b>, a Kerala surplus-food startup.</p>
+      <p class="small pop" style="--d:.6">And I keep spotting breakout startups early.</p>
+    </div>
+    <div class="clip pop from-r" style="--d:.2;--r:4deg">
+      <p class="clip__top"><span>First on the story</span><span>Kerala</span></p>
+      <p class="clip__h">Plenti</p>
+      <p class="clip__s">a Kerala surplus-food startup</p>
+      <div class="clip__cols" aria-hidden="true"><div><span></span><span></span><span></span><span></span><span></span></div><div><span></span><span></span><span></span><span></span><span></span></div></div>
+      <p class="clip__note">Illustration — not the original article</p>
+    </div>
+    <img class="cut pop rise" style="--d:.4" src="assets/cut-04.png" alt="Allan leaning with one foot up, as if against the clipping" loading="lazy" width="306" height="980">
+    <span class="stk t1 pop" style="--d:.8;--r:-6deg">Spotted early</span>
+    <span class="stk t2 pop hide-sm" style="--d:.9;--r:5deg">First on it</span>
+  </div>
+</section>
+
+<!-- 5 · THE WORK (4 scrolls) -->
+<section class="scene s-work" id="work" data-steps="4" data-bg="#CFE27F" data-fg="#151311" data-stop="KPH" aria-label="The work">
+  <div class="stage">
+    <div class="txt">
+      <p class="kick pop from-l">Stop 04 — KPH · Content Manager</p>
+      <h2 class="h split">The <em>work.</em></h2>
+      <p class="lede pop" style="--d:.5">I work somewhere between an idea and the world hearing about it.</p>
+      <ol class="dots pop" style="--d:.6" aria-hidden="true">
+        <li class="on"><b>01</b>The voice</li><li><b>02</b>The words</li><li><b>03</b>The questions</li><li><b>04</b>The bigger picture</li>
+      </ol>
+      <a class="skipnext pop" style="--d:.7" href="#proof">Skip to what it changed →</a>
+    </div>
+    <div class="deck">
+      <article class="card" style="--c:#F7F1E1">
+        <div class="card__top"><span>01 / 04</span><span class="card__icon" aria-hidden="true"><svg viewBox="0 0 100 90"><path d="M8 10h84v52H46L24 84V62H8z" fill="#EDB847" stroke="#151311" stroke-width="5" stroke-linejoin="round"/><path d="M26 30h48M26 44h30" stroke="#151311" stroke-width="5" stroke-linecap="round"/></svg></span></div>
+        <h3>The <em>voice.</em></h3>
+        <p class="what">Founder communications</p>
+        <p class="q">“Finding the right voice for the people building something meaningful.”</p>
+        <p class="do"><b>At KPH:</b> founder communications, and message control for guests — vetting, agenda-setting, briefing on sensitive topics.</p>
+      </article>
+      <article class="card" style="--c:#F5B9C9">
+        <div class="card__top"><span>02 / 04</span><span class="card__icon" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M50 6 L80 40 L58 92 H42 L20 40 Z" fill="#F7F1E1" stroke="#151311" stroke-width="5" stroke-linejoin="round"/><path d="M50 40v26" stroke="#151311" stroke-width="5" stroke-linecap="round"/><circle cx="50" cy="38" r="6" fill="#151311"/></svg></span></div>
+        <h3>The <em>words.</em></h3>
+        <p class="what">Thought leadership &amp; ghostwriting</p>
+        <p class="q">“Turning expertise and perspectives into narratives people want to read.”</p>
+        <p class="do"><b>At KPH:</b> ghostwriting LinkedIn thought leadership on SaaS &amp; tech for the founder.</p>
+      </article>
+      <article class="card" style="--c:#9FD3E6">
+        <div class="card__top"><span>03 / 04</span><span class="card__icon" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="#EDB847" stroke="#151311" stroke-width="5"/><text x="50" y="70" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-style="italic" font-weight="700" font-size="60" fill="#151311">?</text></svg></span></div>
+        <h3>The <em>questions.</em></h3>
+        <p class="what">Research &amp; conversations</p>
+        <p class="q">“Researching people and businesses, and preparing conversations that go beyond the obvious.”</p>
+        <p class="do"><b>At KPH:</b> the podcast pipeline end to end — sourcing, outreach, research briefs, interview frameworks.</p>
+      </article>
+      <article class="card" style="--c:#EDB847">
+        <div class="card__top"><span>04 / 04</span><span class="card__icon" aria-hidden="true"><svg viewBox="0 0 100 100"><g stroke="#151311" stroke-width="5"><path d="M20 24L50 50L82 22M50 50L26 80M50 50L80 78" fill="none"/><circle cx="50" cy="50" r="12" fill="#CC4A2E"/><circle cx="18" cy="22" r="9" fill="#F7F1E1"/><circle cx="84" cy="20" r="9" fill="#F7F1E1"/><circle cx="24" cy="82" r="9" fill="#F7F1E1"/><circle cx="82" cy="80" r="9" fill="#F7F1E1"/></g></svg></span></div>
+        <h3>The bigger <em>picture.</em></h3>
+        <p class="what">Content strategy &amp; community</p>
+        <p class="q">“Building systems, communities and partnerships around ideas.”</p>
+        <p class="do"><b>At KPH:</b> content calendars, the WhatsApp community, hackathons, partnerships &amp; sponsorships.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · THE RIPPLE (5 scrolls) -->
+<section class="scene s-proof" id="proof" data-steps="5" data-bg="#151311" data-fg="#F7F1E1" aria-label="What it changed">
+  <div class="stage">
+    <div class="txt">
+      <p class="kick pop from-l">What happened next</p>
+      <h2 class="h split">The <em>ripple.</em></h2>
+      <p class="lede pop" style="--d:.5">It's not just the stories you tell. It's what happens because you told them.</p>
+      <p class="count pop" style="--d:.6" aria-hidden="true"><span class="count__n">1</span> / 5 — keep scrolling</p>
+    </div>
+    <div class="nums">
+      <p class="num" style="--x:44%;--y:10%;--r:-5deg;--c:#EDB847"><b>7,000+</b><span>LinkedIn followers in six months, from a personal branding strategy</span></p>
+      <p class="num" style="--x:70%;--y:34%;--r:4deg;--c:#F5B9C9"><b>5,000+</b><span>Instagram followers, in the same six months</span></p>
+      <p class="num" style="--x:42%;--y:46%;--r:3deg;--c:#9FD3E6"><b>0 → X</b><span>An X audience, built from zero</span></p>
+      <p class="num" style="--x:62%;--y:60%;--r:-4deg;--c:#CFE27F"><b>$6,000</b><span>Sponsorship from a US-based company for KPH's community and hackathons</span></p>
+      <p class="num" style="--x:76%;--y:12%;--r:7deg;--c:#F7F1E1"><b>30</b><span>Paid sign-ups for the KPH WhatsApp community, via LinkedIn content</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · TIDE BOUND -->
+<section class="scene s-tide" id="tide" data-bg="#173C70" data-fg="#F7F1E1" data-stop="Archive" aria-label="Tide Bound">
+  <div class="stage">
+    <div class="txt">
+      <p class="kick pop from-l">From the archive — 01</p>
+      <h2 class="h split">The <em>documentary.</em></h2>
+      <p class="lede pop" style="--d:.5"><b>Tide Bound</b> (2026). I did research and content support — digging into the life of its subject, T.P. Murugesan.</p>
+      <p class="small pop" style="--d:.6">Watch link to be added.</p>
+    </div>
+    <figure class="polaroid pop from-r" style="--d:.2;--r:-4deg">
+      <div class="ph"><span>Film still — to be added</span></div>
+      <figcaption>Tide Bound <small>2026 · documentary</small></figcaption>
     </figure>
-    <div class="opening__frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-    <p class="meta opening__meta">A collection of people, ideas &amp; stories</p>
-    <h1 class="opening__title">
-      <span class="sr">Allan Johnson. </span>
-      <span class="ln ln1"><span>Every story</span></span>
-      <span class="ln ln2"><span class="ln2__inner">has a</span></span>
-      <span class="ln ln3"><em class="beginning">beginning.</em></span>
-    </h1>
-    <p class="opening__line" data-split>But the interesting part is what happens <em>in between.</em></p>
-    <p class="meta opening__cue">Scroll to discover <span class="arrow" aria-hidden="true">↓</span></p>
-    <p class="meta opening__index" aria-hidden="true">Kochi, India — Ch. 01 / 07</p>
+    <div class="rosette pop drop" style="--d:.65;--r:8deg">
+      <div class="rosette__c"><div><b>WINNER</b><strong>Golden Hornbill Award</strong><span>Best Documentary · College Category</span></div></div>
+    </div>
+    <div class="ticket pop" style="--d:.8;--r:-3deg">
+      <div><b>8th Rain International<br>Nature Film Festival</b><small>Award winner</small></div><div>RINFF</div>
+    </div>
+    <span class="stk t1 pop hide-sm" style="--d:.9;--r:5deg">Screened · Chalachithram Film Festival</span>
+    <span class="stk t2 pop hide-sm" style="--d:1;--r:-6deg">Research</span>
   </div>
 </section>
 
-<!-- ============ SCENE 02 — THE PERSON BEHIND THE STORIES ============ -->
-<section id="person" class="person" data-chapter="02" data-title="The Person Behind the Stories" data-bg="#F3EFE5" data-fg="#292923">
-  <div class="person__open">
-    <p class="meta">Chapter 02 — The person behind the stories</p>
-    <h2 class="display mask">
-      <span class="ml"><span>I wasn't always</span></span>
-      <span class="ml"><span><em>telling stories.</em></span></span>
-    </h2>
-  </div>
-
-  <div class="listen">
-    <p class="listen__line">
-      <span class="meta">First,</span>
-      <span class="listen__big" data-split>I was learning <em>how to listen.</em></span>
-    </p>
-    <div class="listen__photos">
-      <figure class="frag temp" style="--x:6vw;--y:13vh;--w:16vw;--r:-4deg;--ar:4/5">
-        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=700&q=70" alt="An open notebook with handwritten notes, a fountain pen and reading glasses">
-        <figcaption>Fig. 01 — notes</figcaption>
-      </figure>
-      <figure class="frag temp" style="--x:76vw;--y:9vh;--w:14vw;--r:3deg;--ar:3/4">
-        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=600&q=70" alt="A microphone on a boom arm, ready to record a conversation">
-        <figcaption>Fig. 02 — the recorder</figcaption>
-      </figure>
-      <figure class="frag temp" style="--x:10vw;--y:60vh;--w:20vw;--r:2deg;--ar:4/3">
-        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=800&q=70" alt="A laptop, a cup of coffee and a notepad on a wooden writing desk">
-        <figcaption>Fig. 03 — the desk</figcaption>
-      </figure>
-      <figure class="frag temp" style="--x:70vw;--y:58vh;--w:18vw;--r:-2.5deg;--ar:1/1">
-        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?auto=format&fit=crop&w=700&q=70" alt="A hand writing a list in a notebook">
-        <figcaption>Fig. 04 — handwriting</figcaption>
-      </figure>
-      <figure class="frag" style="--x:41vw;--y:4vh;--w:10vw;--r:-1.5deg;--ar:3/4">
-        <img loading="lazy" decoding="async" src="assets/allan-05.jpg" alt="Allan Johnson standing in a corridor, hands in pockets">
-        <figcaption>Fig. 05 — Allan</figcaption>
-      </figure>
+<!-- 8 · THE ESSENCE -->
+<section class="scene s-ess" id="essence" data-bg="#F5B9C9" data-fg="#151311" aria-label="The Essence">
+  <div class="stage">
+    <div class="txt">
+      <p class="kick pop from-l">From the archive — 02</p>
+      <h2 class="h split">The <em>editor.</em></h2>
+      <p class="lede pop" style="--d:.5"><b>The Essence</b> (2025) — I edited a special issue of our department magazine on student migration, entrepreneurship and education policy.</p>
+      <p class="small pop" style="--d:.6">Issue link to be added.</p>
     </div>
-    <div class="listen__notes" aria-hidden="true">
-      <span class="note" style="--x:22vw;--y:46vh;--r:-5deg">who's behind the headline?</span>
-      <span class="note" style="--x:72vw;--y:44vh;--r:3deg">listen first.</span>
-      <span class="note" style="--x:42vw;--y:84vh;--r:-2deg">ask again — slower.</span>
+    <div class="mag pop from-r" style="--d:.2;--r:5deg" role="img" aria-label="Illustrated cover mock-up of The Essence, not the real issue">
+      <p class="mag__top"><span>Department magazine</span><span>2025</span></p>
+      <p class="mag__title">The Essence</p>
+      <div class="mag__art"></div>
+      <ul class="mag__lines"><li>Student migration</li><li>Entrepreneurship</li><li>Education policy</li></ul>
     </div>
-  </div>
-
-  <div class="journey" aria-label="Fragments of the journey">
-    <div class="journey__track">
-      <span class="journey__line" aria-hidden="true"><span class="journey__fill"></span></span>
-      <div class="jt-intro">
-        <span class="meta">Fragments — 2021 → now</span>
-        <p class="lede">My journey began with <em>journalism, curiosity</em> and an interest in understanding the people behind the headlines.</p>
-      </div>
-      <article class="slip" style="--r:-1.5deg">
-        <span class="slip__dot" aria-hidden="true"></span>
-        <p class="slip__year">2021<small>– 24</small></p>
-        <span class="meta slip__place">Kollam</span>
-        <h3 class="slip__title">BA English Language &amp; Literature</h3>
-        <p class="slip__org">St Stephen's College, Kollam</p>
-        <p class="slip__note">Reading closely. Learning that every sentence has someone behind it.</p>
-      </article>
-      <article class="slip" style="--r:1.2deg">
-        <span class="slip__dot" aria-hidden="true"></span>
-        <p class="slip__year">2024<small>– 26</small></p>
-        <span class="meta slip__place">Thevara, Kochi</span>
-        <h3 class="slip__title">MA Journalism &amp; Mass Communication</h3>
-        <p class="slip__org">Sacred Heart College (Autonomous)</p>
-        <p class="slip__note">Where curiosity got a method — and a deadline.</p>
-      </article>
-      <article class="slip" style="--r:-.8deg">
-        <span class="slip__dot" aria-hidden="true"></span>
-        <p class="slip__year">2025</p>
-        <span class="meta slip__place">Radio Kochi — Production Intern</span>
-        <h3 class="slip__title">Voices from the community</h3>
-        <p class="slip__note">Researched and scripted community radio programmes, and interviewed community leaders and professionals.</p>
-      </article>
-      <article class="slip" style="--r:1.6deg">
-        <span class="slip__dot" aria-hidden="true"></span>
-        <p class="slip__year">2025<small>– 26</small></p>
-        <span class="meta slip__place">Open Digest — Content Writer &amp; Reporter Intern</span>
-        <h3 class="slip__title">Founders, up close</h3>
-        <p class="slip__note">Interviewed Kerala-based founders and community entrepreneurs; wrote brand and innovation features with business and human-interest angles.</p>
-      </article>
-      <article class="slip" style="--r:-1.2deg">
-        <span class="slip__dot" aria-hidden="true"></span>
-        <p class="slip__year">2026<small>→</small></p>
-        <span class="meta slip__place">Kerala Product Hunt — Content Manager</span>
-        <h3 class="slip__title">The people building things</h3>
-        <p class="slip__note">Founder communications, the podcast pipeline and the community around it — in Kochi.</p>
-      </article>
-      <p class="jt-end">To be continued —<span class="meta">Keep scrolling</span></p>
-    </div>
+    <p class="mag__note pop" style="--d:.5">Cover mock-up — not the real issue</p>
+    <p class="ribbon pop drop" style="--d:.65;--r:-5deg"><small>Winner</small>Best Department<br>Magazine 2025</p>
+    <span class="stk t1 pop" style="--d:.8;--r:-4deg">Student migration</span>
+    <span class="stk t2 pop" style="--d:.9;--r:3deg">Entrepreneurship</span>
+    <span class="stk t3 pop" style="--d:1;--r:-3deg">Education policy</span>
   </div>
 </section>
 
-<!-- ============ SCENE 03 — THE WAY HE SEES THE WORLD ============ -->
-<section id="perspective" class="persp" data-chapter="03" data-title="The Way He Sees the World" data-bg="#191B19" data-fg="#F0E9DC">
-  <div class="persp__open">
-    <p class="persp__a">A headline tells you <span class="strike">what happened.</span></p>
-    <h2 class="persp__b" data-split>A story tells you <em>why it mattered.</em></h2>
-    <p class="persp__lead">Good storytelling begins long before anyone writes a word. It begins with four verbs.</p>
-  </div>
-
-  <div class="verbs">
-    <div class="verbs__index" aria-hidden="true"><span class="is-active">i. Look</span><span>ii. Ask</span><span>iii. Connect</span><span>iv. Tell</span></div>
-
-    <div class="verb verb--look">
-      <h3 class="look__word" aria-label="Look"><span class="look__L">L</span><span>O</span><span>O</span><span>K</span></h3>
-      <figure class="look__img temp">
-        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1528642474498-1af0c17fd8c3?auto=format&fit=crop&w=1800&q=70" alt="Hundreds of people crossing a wide street, seen from above">
-      </figure>
-      <div class="verb__cap"><span class="meta">i. — Look</span><p class="s">Notice what everyone else walks past.</p></div>
-    </div>
-
-    <div class="verb verb--ask">
-      <div class="ask">
-        <h3 class="ask__word" aria-label="Ask"><span>A</span><span>S</span><span>K</span></h3>
-        <span class="ask__q" aria-hidden="true">?</span>
-        <ul class="ask__qs">
-          <li>Who is behind this?</li>
-          <li>Why now?</li>
-          <li>What did it cost them?</li>
-          <li>What hasn't anyone asked yet?</li>
-        </ul>
+<!-- 9 · TALK -->
+<section class="scene s-talk" id="talk" data-bg="#0E4436" data-fg="#F7F1E1" data-stop="You" aria-label="Say hi">
+  <div class="stage">
+    <div class="txt">
+      <p class="pre pop" style="--d:.05">Well, that's a little of my story.</p>
+      <h2 class="h split">What's <em>yours?</em></h2>
+      <p class="lede pop" style="--d:.5">I'm always interested in interesting people, unexpected ideas and stories waiting to happen.</p>
+      <div class="mailrow pop" style="--d:.65">
+        <a class="mail" href="mailto:allan.work.johnson24@gmail.com?subject=A%20story">allan.work.johnson24@gmail.com</a>
+        <button class="copy" type="button">Copy</button>
       </div>
-      <div class="verb__cap"><span class="meta">ii. — Ask</span><p class="s">The better question is usually the second one.</p></div>
+      <p class="alt pop" style="--d:.75">LinkedIn — link to be added</p>
     </div>
-
-    <div class="verb verb--connect">
-      <div class="connect__field">
-        <svg class="cn-svg" aria-hidden="true" preserveAspectRatio="none">
-          <line data-p="18,30,47,20"/><line data-p="47,20,80,32"/><line data-p="80,32,70,74"/><line data-p="70,74,28,72"/><line data-p="28,72,18,30"/><line data-p="18,30,70,74"/><line data-p="47,20,28,72"/>
-        </svg>
-        <figure class="cn-frag temp" style="--x:18%;--y:30%;--w:13vw"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1515187029135-18ee286d815b?auto=format&fit=crop&w=600&q=70" alt="A group of people seated in a circle, listening to a speaker"></figure>
-        <figure class="cn-frag temp" style="--x:47%;--y:20%;--w:11vw"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&w=600&q=70" alt="Friends talking and laughing around a cafe table"></figure>
-        <figure class="cn-frag temp" style="--x:80%;--y:32%;--w:12vw"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=600&q=70" alt="A microphone on a stand in a warmly lit room"></figure>
-        <figure class="cn-frag temp" style="--x:70%;--y:74%;--w:14vw"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=600&q=70" alt="A row of friends sitting together with their arms around each other"></figure>
-        <figure class="cn-frag temp" style="--x:28%;--y:72%;--w:12vw"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=600&q=70" alt="Two people working together at a laptop"></figure>
-        <h3 class="connect__word">CONNECT</h3>
-      </div>
-      <div class="verb__cap"><span class="meta">iii. — Connect</span><p class="s">Find the thread between people, ideas and what's actually happening.</p></div>
-    </div>
-
-    <div class="verb verb--tell">
-      <div class="tell__comp">
-        <h3 class="tell__word">Tell<span>.</span></h3>
-        <figure class="tell__img tell__i1 temp"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=800&q=70" alt="A fountain pen writing on lined paper"></figure>
-        <figure class="tell__img tell__i2 temp"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=800&q=70" alt="A hand holding up a film clapperboard against the sky"></figure>
-        <figure class="tell__img tell__i3 temp"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=500&q=70" alt="A vintage microphone in front of soft stage lights"></figure>
-        <p class="tell__sent" data-split>Good storytelling begins with <em>curiosity</em> — and with <em>understanding people.</em></p>
-      </div>
-      <div class="verb__cap"><span class="meta">iv. — Tell</span></div>
-    </div>
+    <img class="cut pop rise" style="--d:.2" src="assets/cut-02.png" alt="Allan standing in an olive jacket, smiling" loading="lazy" width="327" height="1073">
+    <p class="bubble b1 pop drop hide-sm" style="--d:.9;--r:3deg">Last stop: <em>your inbox.</em></p>
+    <span class="stk l1 pop" style="--d:1;--r:-6deg">English</span>
+    <span class="stk l2 pop" style="--d:1.08;--r:5deg"><span lang="ml">മലയാളം</span></span>
+    <span class="stk l3 pop" style="--d:1.16;--r:-3deg"><span lang="hi">हिन्दी</span></span>
+    <span class="stk l4 pop hide-sm" style="--d:1.24;--r:6deg">Français</span>
+    <p class="foot">Allan Johnson · Kochi, India · Made with curiosity</p>
   </div>
-</section>
-
-<!-- ============ SCENE 04 — TURNING IDEAS INTO STORIES ============ -->
-<section id="craft" class="craft" data-chapter="04" data-title="Turning Ideas Into Stories" data-bg="#E7E0D3" data-fg="#292923">
-  <div class="craft__open">
-    <p class="meta">Chapter 04 — What I do</p>
-    <h2 class="statement mask">
-      <span class="ml"><span>I work somewhere</span></span>
-      <span class="ml"><span>between <em>an idea</em></span></span>
-      <span class="ml"><span>and <em>the world</em></span></span>
-      <span class="ml"><span><em>hearing about it.</em></span></span>
-    </h2>
-  </div>
-
-  <div class="caps">
-    <div class="caps__bg" aria-hidden="true"></div>
-    <div class="caps__left">
-      <h3 class="caps__head">From ideas <em>to narratives.</em></h3>
-      <div>
-        <ol class="caps__list" aria-hidden="true">
-          <li class="is-active">01 The Voice</li><li>02 The Words</li><li>03 The Questions</li><li>04 The Bigger Picture</li>
-        </ol>
-        <p class="caps__count" aria-hidden="true"><span class="cur">01</span> / 04</p>
-      </div>
-    </div>
-    <div class="caps__right">
-      <article class="cap cap--voice">
-        <div class="cap__text">
-          <p class="cap__k ci"><span class="cap__n">01</span> The Voice</p>
-          <h4 class="cap__t ci">Founder Communications</h4>
-          <p class="cap__q ci">“Finding the right voice for the people building something meaningful.”</p>
-          <p class="cap__note ci"><b>In practice</b>Leading founder communications and executive positioning at Kerala Product Hunt.</p>
-        </div>
-        <figure class="cap__fig temp"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1527689368864-3a821dbccc34?auto=format&fit=crop&w=1000&q=70" alt="Two people in conversation at a laptop by a bright window"></figure>
-      </article>
-
-      <article class="cap cap--words">
-        <div class="cap__text">
-          <p class="cap__k ci"><span class="cap__n">02</span> The Words</p>
-          <h4 class="cap__t ci">Thought Leadership &amp; Ghostwriting</h4>
-          <p class="cap__q ci">“Turning expertise and perspectives into narratives people want to read.”</p>
-        </div>
-        <div class="draft ci" role="img" aria-label="An illustrative draft being edited: corporate phrases struck through and replaced with plainer, human sentences.">
-          <p><del>We are a leading, innovative, best-in-class solution.</del><ins>We built this because we were tired of waiting.</ins></p>
-          <p><del>Thrilled and humbled to announce our journey.</del><ins>Here's what we learned the hard way.</ins></p>
-          <p><del>Leveraging synergies across verticals.</del><ins>Say the true thing, plainly.</ins></p>
-        </div>
-        <figure class="cap__fig temp"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1488190211105-8b0e65b80b4e?auto=format&fit=crop&w=800&q=70" alt="Someone writing by hand at a desk beside a laptop and a cup of coffee"></figure>
-      </article>
-
-      <article class="cap cap--questions">
-        <figure class="cap__fig temp"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1478737270239-2f02b77fc618?auto=format&fit=crop&w=1400&q=70" alt="A studio microphone in a dark recording room"></figure>
-        <div class="cap__text">
-          <p class="cap__k ci"><span class="cap__n">03</span> The Questions</p>
-          <h4 class="cap__t ci">Research &amp; Conversations</h4>
-          <p class="cap__q ci">“Understanding founders, researching businesses and preparing conversations that go beyond the obvious.”</p>
-        </div>
-        <div class="ci">
-          <div class="brief">
-            <p class="meta">Research brief — guest: [founder]</p>
-            <ol><li>What did you notice before anyone else did?</li><li>What almost didn't work?</li><li>Who are you really building for?</li></ol>
-          </div>
-          <p class="cap__note"><b>In practice</b>Running the KPH podcast pipeline end to end — sourcing founders and operators, outreach, research briefs and interview frameworks.</p>
-        </div>
-      </article>
-
-      <article class="cap cap--bigger">
-        <div class="cap__text">
-          <p class="cap__k ci"><span class="cap__n">04</span> The Bigger Picture</p>
-          <h4 class="cap__t ci">Content Strategy &amp; Community</h4>
-          <p class="cap__q ci">“Building systems, communities, partnerships and content operations around ideas.”</p>
-          <p class="cap__note ci"><b>In practice</b>Cross-platform content calendars, moderating the KPH WhatsApp community and leading its hackathons.</p>
-        </div>
-        <p class="chain ci"><span>Calendars</span><span>Community</span><span>Hackathons</span><span>Partnerships</span><span>Sponsorships</span></p>
-        <figure class="cap__fig temp"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1200&q=70" alt="An audience gathered in a room for a community talk"></figure>
-      </article>
-    </div>
-  </div>
-
-  <div class="toolkit">
-    <p class="meta">On the desk</p>
-    <p class="toolkit__row"><span>Notion</span><span>Claude</span><span>Canva</span><span>WordPress</span><span>Hashnode</span><span>Semrush</span><span>Google Sheets</span><span>Excel</span><span>Substack</span><span>LinkedIn Analytics</span></p>
-  </div>
-</section>
-
-<!-- ============ SCENE 05 — THE RIPPLE EFFECT ============ -->
-<section id="impact" class="impact" data-chapter="05" data-title="The Ripple Effect">
-  <div class="impact__intro" data-bg="#B75E40" data-fg="#F0E9DC">
-    <p class="meta">Chapter 05 — The ripple effect</p>
-    <h2 data-split>It's not just about the stories you tell. <em>It's about what happens because you told them.</em></h2>
-  </div>
-
-  <div class="impact__stage" data-bg="#111310" data-fg="#F0E9DC">
-    <div class="net-layer" aria-hidden="true">
-      <div class="rings"><span class="ring"></span><span class="ring"></span><span class="ring"></span></div>
-      <svg class="net-svg" preserveAspectRatio="none">
-        <line data-p="50,50,20,28"/><line data-p="50,50,80,26"/><line data-p="50,50,78,74"/><line data-p="50,50,22,72"/>
-        <line data-p="20,28,50,12"/><line data-p="50,12,80,26"/><line data-p="80,26,84,50"/><line data-p="84,50,78,74"/><line data-p="78,74,50,88"/><line data-p="50,88,22,72"/><line data-p="22,72,16,50"/><line data-p="16,50,20,28"/>
-      </svg>
-      <div class="node node--core" style="--x:50%;--y:50%"><span class="node__num">one story, told well</span></div>
-      <div class="node node--stat" style="--x:20%;--y:28%"><span class="node__num">7,000+</span><span class="meta node__lbl">LinkedIn · 6 months</span></div>
-      <div class="node node--stat" style="--x:80%;--y:26%"><span class="node__num">5,000+</span><span class="meta node__lbl">Instagram · 6 months</span></div>
-      <div class="node node--stat" style="--x:78%;--y:74%"><span class="node__num">$6,000</span><span class="meta node__lbl">Sponsorship · KPH</span></div>
-      <div class="node node--stat" style="--x:22%;--y:72%"><span class="node__num">30</span><span class="meta node__lbl">Paid sign-ups</span></div>
-      <div class="node node--soft" style="--x:50%;--y:12%"><span class="node__num">An X audience, from zero</span></div>
-      <div class="node node--soft" style="--x:84%;--y:50%"><span class="node__num">Founder stories</span><span class="meta node__lbl">Startup storytelling</span></div>
-      <div class="node node--soft" style="--x:50%;--y:88%"><span class="node__num">Plenti — first story</span><span class="meta node__lbl">Spotting startups early</span></div>
-      <div class="node node--soft" style="--x:16%;--y:50%"><span class="node__num">Founder comms</span><span class="meta node__lbl">Executive positioning</span></div>
-    </div>
-
-    <div class="stat">
-      <p class="meta stat__k">01 — LinkedIn, six months</p>
-      <p class="stat__num"><span class="sr">7,000+</span><span class="stat__chars" aria-hidden="true">7,000+</span></p>
-      <p class="stat__desc">LinkedIn followers gained through a <em>personal branding strategy</em> — in six months.</p>
-    </div>
-    <div class="stat">
-      <p class="meta stat__k">02 — Instagram, six months</p>
-      <p class="stat__num"><span class="sr">5,000+</span><span class="stat__chars" aria-hidden="true">5,000+</span></p>
-      <p class="stat__desc">Instagram followers gained <em>in the same six months.</em></p>
-    </div>
-    <div class="stat">
-      <p class="meta stat__k">03 — Partnerships</p>
-      <p class="stat__num"><span class="sr">$6,000</span><span class="stat__chars" aria-hidden="true">$6,000</span></p>
-      <p class="stat__desc">Sponsorship secured from a US company for <em>KPH community initiatives and hackathons.</em></p>
-    </div>
-    <div class="stat">
-      <p class="meta stat__k">04 — Community</p>
-      <p class="stat__num"><span class="sr">30</span><span class="stat__chars" aria-hidden="true">30</span></p>
-      <p class="stat__desc">Paid sign-ups for the KPH WhatsApp community — <em>through LinkedIn content marketing.</em></p>
-    </div>
-
-    <ul class="impact__also">
-      <li>Grew an X audience from zero.</li>
-      <li>Founder communications and startup storytelling.</li>
-      <li>Broke the first media story on Plenti, a Kerala surplus-food startup — and keeps spotting breakout startups early.</li>
-    </ul>
-    <p class="meta impact__final">Reach, measured in people.</p>
-  </div>
-</section>
-
-<!-- ============ SCENE 06 — THE STORIES THAT REMAIN ============ -->
-<section id="work" class="work" data-chapter="06" data-title="The Stories That Remain" data-bg="#111310" data-fg="#F0E9DC">
-  <header class="work__open">
-    <p class="meta">Chapter 06 — Archive · 02 entries</p>
-    <h2 class="display mask"><span class="ml"><span>The stories</span></span><span class="ml"><span><em>that remain.</em></span></span></h2>
-    <p class="work__sub">Two projects from the archive — one for the screen, one for the page.</p>
-  </header>
-
-  <article class="tide" id="tide-bound" aria-labelledby="tide-title">
-    <figure class="tide__media temp" data-temp="Placeholder still — not footage from Tide Bound">
-      <!-- REPLACE: add an official still from TIDE BOUND -->
-      <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=2000&q=70" alt="Placeholder: a wave curling over dark water under a pale sky">
-      <div class="tide__shade"></div>
-      <div class="tide__hud" aria-hidden="true"><span class="rec">Archive 01 / 02</span><span class="tc">00:00:00:00</span></div>
-    </figure>
-    <h3 class="tide__title" id="tide-title">Tide <em>Bound</em></h3>
-    <div class="tide__info">
-      <dl class="facts ti">
-        <div><dt>Category</dt><dd>Documentary</dd></div>
-        <div><dt>Role</dt><dd>Research &amp; content support</dd></div>
-        <div><dt>Year</dt><dd>2026</dd></div>
-      </dl>
-      <div class="ti">
-        <p class="proj__desc">A documentary project shaped by research, content and storytelling.</p>
-        <p class="proj__more">Researched the life and experiences of the film's subject, T.P. Murugesan, helping shape an authentic, human-centred narrative.</p>
-      </div>
-      <div class="ti">
-        <ul class="recog">
-          <li><span>Winner</span><div><strong>Golden Hornbill Award</strong> — Best Documentary, College Category</div></li>
-          <li><span>Festival</span><div>8th Rain International Nature Film Festival</div></li>
-          <li><span>Screened</span><div>Chalachithram Film Festival</div></li>
-        </ul>
-        <!-- REPLACE: add the real "Watch" link for Tide Bound -->
-        <a class="explore" href="#" data-placeholder>Explore the project <span aria-hidden="true">↗</span> <small>Link coming soon</small></a>
-      </div>
-    </div>
-  </article>
-
-  <article class="essence" data-bg="#F3EFE5" data-fg="#292923" aria-labelledby="essence-title">
-    <h3 class="essence__title" id="essence-title"><span>No. 02</span>The Essence</h3>
-    <div class="essence__body">
-      <div class="book">
-        <div class="book__inner">
-          <div class="book__page">
-            <p class="meta">Special issue — 2025</p>
-            <h4>Inside this issue</h4>
-            <ul><li>Student migration</li><li>Entrepreneurship</li><li>Education policy</li></ul>
-            <p class="meta">Editor — Allan Johnson</p>
-          </div>
-          <div class="book__cover">
-            <div class="book__front">
-              <p class="cover__mast"><small><span>Department Magazine</span><span>2025</span></small>The Essence</p>
-              <div class="cover__img"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=700&q=70" alt=""></div>
-              <p class="cover__lines"><span>Special issue</span><em>Leaving, building, learning.</em></p>
-            </div>
-            <div class="book__back"><p class="meta" style="color:var(--rust)">From the editor's desk</p><p>Bringing ideas, perspectives and stories together.</p></div>
-          </div>
-        </div>
-        <span class="temp-tag">Cover mock-up — placeholder, not the actual issue</span>
-      </div>
-      <div class="essence__info">
-        <dl class="facts ei">
-          <div><dt>Category</dt><dd>Editorial / Student publication</dd></div>
-          <div><dt>Role</dt><dd>Editor</dd></div>
-          <div><dt>Year</dt><dd>2025</dd></div>
-        </dl>
-        <p class="proj__desc ei">An editorial project built around bringing ideas, perspectives and stories together.</p>
-        <p class="proj__more ei">A special issue on student migration, entrepreneurship and education policy — editorial direction led from story selection to publication.</p>
-        <div class="ei">
-          <ul class="recog"><li><span>Winner</span><div><strong>Best Department Magazine</strong> — 2025</div></li></ul>
-          <!-- REPLACE: add a link to The Essence (PDF or gallery) -->
-          <a class="explore" href="#" data-placeholder>Explore the project <span aria-hidden="true">↗</span> <small>Link coming soon</small></a>
-        </div>
-      </div>
-    </div>
-  </article>
-</section>
-
-<!-- ============ SCENE 07 — THE NEXT CHAPTER ============ -->
-<section id="contact" class="contact" data-chapter="07" data-title="The Next Chapter" data-bg="#F0E9DC" data-fg="#292923">
-  <div class="contact__grid wrap">
-    <figure class="contact__portrait">
-      <img loading="lazy" decoding="async" src="assets/allan-04.jpg" width="720" height="1280" alt="Allan Johnson leaning against a white wall in an olive jacket, smiling">
-      <figcaption class="meta">Allan — Kochi</figcaption>
-    </figure>
-    <div class="contact__text">
-      <p class="meta">Chapter 07 — The next chapter</p>
-      <h2 class="mask"><span class="ml"><span>Well, that's a little</span></span><span class="ml"><span>of my story.</span></span></h2>
-      <p class="contact__q">What's yours?</p>
-      <p class="contact__sup cr">I'm always interested in interesting people, unexpected ideas and stories waiting to happen.</p>
-      <a class="cta cr" href="mailto:allan.work.johnson24@gmail.com?subject=Let%27s%20start%20a%20conversation">Let's start a conversation <span class="arr" aria-hidden="true">↗</span></a>
-      <ul class="contact__links cr">
-        <li><a href="mailto:allan.work.johnson24@gmail.com"><span class="meta">Email</span><span>allan.work.johnson24@gmail.com</span></a></li>
-        <!-- REPLACE: add Allan's LinkedIn profile URL -->
-        <li><a href="#" data-placeholder><span class="meta">LinkedIn</span><span>Profile link coming soon</span></a></li>
-      </ul>
-      <p class="meta contact__langs cr">Conversations welcome in English, Malayalam, Hindi &amp; French.</p>
-    </div>
-  </div>
-  <footer class="foot">
-    <p>Allan Johnson.</p>
-    <p>Kochi, India.</p>
-    <p>Made with curiosity.</p>
-  </footer>
 </section>
 
 </main>
-<div class="toast" role="status" aria-live="polite"></div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<!-- the river: a Kochi ferry carries Allan through the stops of his story -->
+<div class="river" aria-hidden="true">
+  <div class="waves waves--b"></div>
+  <div class="stops"></div>
+  <div class="ferry">
+    <div class="ferry__in"><div class="ferry__flip">
+      <img class="rider" src="assets/cut-02.png" alt="" width="327" height="1073">
+      <svg viewBox="0 0 160 90"><g stroke="#151311" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M118 6v20" fill="none"/><path d="M118 6l16 5-16 5z" fill="#EDB847"/>
+        <rect x="46" y="22" width="100" height="10" rx="3" fill="#EDB847"/>
+        <rect x="52" y="32" width="88" height="26" rx="3" fill="#F7F1E1"/>
+        <rect x="60" y="38" width="14" height="11" rx="2" fill="#9FD3E6"/><rect x="80" y="38" width="14" height="11" rx="2" fill="#9FD3E6"/><rect x="100" y="38" width="14" height="11" rx="2" fill="#9FD3E6"/><rect x="120" y="38" width="12" height="11" rx="2" fill="#9FD3E6"/>
+        <path d="M4 58h152l-12 26H18z" fill="#CC4A2E"/><path d="M12 66h138" fill="none" stroke="#F7F1E1" stroke-width="4"/></g></svg>
+    </div></div>
+  </div>
+  <div class="waves waves--f"></div>
+</div>
+
 <script>
 (function () {
   'use strict';
-
   var html = document.documentElement;
+  var MOTION = html.classList.contains('motion');
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var MOTION = !reduce && !!(window.gsap && window.ScrollTrigger);
-  if (!MOTION) html.classList.remove('motion');
+  var scenes = $$('.scene');
 
-  /* ---------- text splitting (keeps inline tags such as <em>) ---------- */
-  function splitWords(el) {
+  /* split headlines into words that tumble in */
+  $$('.split').forEach(function (h) {
+    var d = 0.12, k = 0;
     (function walk(node) {
       Array.prototype.slice.call(node.childNodes).forEach(function (n) {
         if (n.nodeType === 3) {
-          var frag = document.createDocumentFragment();
+          var f = document.createDocumentFragment();
           n.textContent.split(/(\s+)/).forEach(function (part) {
             if (!part) return;
-            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
-            var s = document.createElement('span'); s.className = 'w'; s.textContent = part; frag.appendChild(s);
+            if (/^\s+$/.test(part)) { f.appendChild(document.createTextNode(part)); return; }
+            var s = document.createElement('span');
+            s.className = 'w pop';
+            s.textContent = part;
+            s.style.setProperty('--d', d.toFixed(2));
+            s.style.setProperty('--fy', '0.9em');
+            s.style.setProperty('--fr', (k++ % 2 ? 10 : -10) + 'deg');
+            d += 0.09;
+            f.appendChild(s);
           });
-          n.parentNode.replaceChild(frag, n);
-        } else if (n.nodeType === 1 && !n.classList.contains('sr')) { walk(n); }
+          n.parentNode.replaceChild(f, n);
+        } else if (n.nodeType === 1) { walk(n); }
       });
-    })(el);
-  }
-  $$('[data-split]').forEach(splitWords);
-  $$('.stat__chars').forEach(function (el) {
-    var t = el.textContent; el.textContent = '';
-    t.split('').forEach(function (c) {
-      var s = document.createElement('span'); s.className = 'ch' + (/[+$]/.test(c) ? ' acc' : ''); s.textContent = c; el.appendChild(s);
-    });
+    })(h);
   });
 
-  /* ---------- theme, chapter label, progress (works with or without motion) ---------- */
-  var themed = $$('[data-bg]'), chapters = $$('[data-chapter]');
-  var numEl = $('.hud__num'), titleEl = $('.hud__title');
-  var bar = $('.hud__progress span'), railFill = $('.rail__fill');
-  var railLinks = $$('.rail a'), railItems = $$('.rail li');
-  var curTheme = null, curChap = null, ticking = false;
+  /* snap points: one per scroll step */
+  scenes.forEach(function (s) {
+    var n = +s.dataset.steps || 1;
+    s.style.setProperty('--steps', n);
+    s.dataset.step = '-1';
+    for (var k = 0; k < n; k++) {
+      var i = document.createElement('i');
+      i.className = 'snap'; i.setAttribute('aria-hidden', 'true');
+      i.style.top = (k * 100) + 'svh';
+      s.insertBefore(i, s.firstChild);
+    }
+  });
 
-  function layoutRail() {
+  /* ferry stops along the river */
+  var stopsEl = $('.stops'), stops = [];
+  scenes.forEach(function (s) {
+    if (!s.dataset.stop) return;
+    var el = document.createElement('div'); el.className = 'stop';
+    el.innerHTML = '<span>' + s.dataset.stop + '</span>';
+    stopsEl.appendChild(el); stops.push({ el: el, scene: s });
+  });
+  function layout() {
     var max = document.documentElement.scrollHeight - innerHeight;
-    chapters.forEach(function (c, i) {
-      var top = c.getBoundingClientRect().top + window.scrollY;
-      if (railItems[i]) railItems[i].style.top = (max > 0 ? Math.min(100, top / max * 100) : 0) + '%';
-    });
+    stops.forEach(function (o) { o.el.style.setProperty('--f', max > 0 ? Math.min(1, o.scene.offsetTop / max) : 0); });
   }
+
+  /* step-based scenes */
+  var cards = $$('.card'), dots = $$('.dots li'), nums = $$('.num'), countN = $('.count__n');
+  function applyStep(scene, step, prev) {
+    if (scene.id === 'work') {
+      cards.forEach(function (c, i) {
+        c.classList.toggle('is-front', i === step);
+        c.classList.toggle('is-past', i < step);
+        c.style.setProperty('--k', Math.max(0, i - step));
+      });
+      dots.forEach(function (d, i) { d.classList.toggle('on', i === step); });
+    }
+    if (scene.id === 'proof') {
+      nums.forEach(function (n, i) { n.classList.toggle('is-on', i <= step); });
+      if (countN) countN.textContent = step + 1;
+      if (step > prev && prev >= 0) {
+        var st = $('.stage', scene);
+        st.classList.remove('thunk'); void st.offsetWidth; st.classList.add('thunk');
+      }
+    }
+  }
+
+  var ferry = $('.ferry'), cur = null, lastY = window.scrollY, ticking = false;
   function update() {
     ticking = false;
-    var h = innerHeight, mid = h * 0.5;
-    var max = document.documentElement.scrollHeight - h;
-    var p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
-    bar.style.transform = 'scaleX(' + p + ')';
-    railFill.style.transform = 'scaleY(' + p + ')';
-    var t = null, c = null, i, r;
-    for (i = 0; i < themed.length; i++) { r = themed[i].getBoundingClientRect(); if (r.top <= mid && r.bottom > mid) t = themed[i]; }
-    if (t && t !== curTheme) {
-      curTheme = t;
-      html.style.setProperty('--bg', t.dataset.bg);
-      html.style.setProperty('--fg', t.dataset.fg);
-      var mt = $('meta[name="theme-color"]'); if (mt) mt.setAttribute('content', t.dataset.bg);
-    }
-    for (i = 0; i < chapters.length; i++) { r = chapters[i].getBoundingClientRect(); if (r.top <= mid && r.bottom > mid) c = chapters[i]; }
-    if (c && c !== curChap) {
-      curChap = c;
-      numEl.textContent = c.dataset.chapter;
-      titleEl.textContent = c.dataset.title;
-      railLinks.forEach(function (a, k) { a.classList.toggle('is-active', chapters[k] === c); if (chapters[k] === c) a.setAttribute('aria-current', 'step'); else a.removeAttribute('aria-current'); });
-    }
-  }
-  function requestUpdate() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
-  window.addEventListener('scroll', requestUpdate, { passive: true });
-  window.addEventListener('resize', function () { layoutRail(); requestUpdate(); });
-  window.addEventListener('load', function () { layoutRail(); requestUpdate(); });
-  layoutRail(); update();
-
-  /* ---------- smooth scrolling (Lenis) ---------- */
-  var lenis = null;
-  if (MOTION && window.Lenis) {
-    try {
-      lenis = new window.Lenis({ lerp: 0.11, smoothWheel: true });
-      lenis.on('scroll', window.ScrollTrigger.update);
-      gsap.ticker.add(function (time) { lenis.raf(time * 1000); });
-      gsap.ticker.lagSmoothing(0);
-    } catch (e) { lenis = null; }
-  }
-
-  function goTo(target) {
-    var el = typeof target === 'string' ? $(target) : target;
-    if (!el) return;
-    if (lenis) lenis.scrollTo(el, { duration: 1.6 });
-    else el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
-  }
-
-  /* ---------- menu ---------- */
-  var menu = $('#menu'), menuBtn = $('.hud__menu'), main = $('#main');
-  function openMenu() {
-    menu.classList.add('is-open'); menuBtn.setAttribute('aria-expanded', 'true');
-    main.setAttribute('inert', ''); if (lenis) lenis.stop();
-    setTimeout(function () { var f = $('.menu__list a', menu); if (f) f.focus(); }, 60);
-  }
-  function closeMenu(returnFocus) {
-    menu.classList.remove('is-open'); menuBtn.setAttribute('aria-expanded', 'false');
-    main.removeAttribute('inert'); if (lenis) lenis.start();
-    if (returnFocus) menuBtn.focus();
-  }
-  menuBtn.addEventListener('click', function () { menu.classList.contains('is-open') ? closeMenu(true) : openMenu(); });
-  $('.menu__close').addEventListener('click', function () { closeMenu(true); });
-  document.addEventListener('keydown', function (e) {
-    if (!menu.classList.contains('is-open')) return;
-    if (e.key === 'Escape') { closeMenu(true); return; }
-    if (e.key === 'Tab') {
-      var f = $$('a, button', menu), first = f[0], last = f[f.length - 1];
-      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-    }
-  });
-
-  /* ---------- in-page links ---------- */
-  $$('a[data-scroll]').forEach(function (a) {
-    a.addEventListener('click', function (e) {
-      var id = a.getAttribute('href'); if (!id || id.charAt(0) !== '#') return;
-      e.preventDefault();
-      var wasOpen = menu.classList.contains('is-open');
-      if (wasOpen) closeMenu(false);
-      goTo(id);
-      var target = $(id);
-      if (target) { target.setAttribute('tabindex', '-1'); setTimeout(function () { target.focus({ preventScroll: true }); }, wasOpen ? 50 : 0); }
+    var y = window.scrollY, H = innerHeight, max = document.documentElement.scrollHeight - H;
+    var active = scenes[0], step = 0;
+    scenes.forEach(function (s) {
+      var n = +s.dataset.steps || 1, top = s.offsetTop;
+      if (y >= top - H * 0.5) { active = s; step = Math.max(0, Math.min(n - 1, Math.round((y - top) / H))); }
     });
-  });
-
-  /* ---------- placeholder links ---------- */
-  var toast = $('.toast'), toastT;
-  $$('[data-placeholder]').forEach(function (a) {
-    a.addEventListener('click', function (e) {
-      e.preventDefault();
-      toast.textContent = 'Link coming soon';
-      toast.classList.add('is-on'); clearTimeout(toastT);
-      toastT = setTimeout(function () { toast.classList.remove('is-on'); }, 1800);
-    });
-  });
-
-  /* ---------- optional ambient sound: off by default, never autoplays ---------- */
-  var soundBtn = $('.hud__sound'), ac = null, gainNode = null, srcNode = null;
-  soundBtn.addEventListener('click', function () {
-    var on = soundBtn.getAttribute('aria-pressed') === 'true';
-    if (!on) {
-      try {
-        ac = ac || new (window.AudioContext || window.webkitAudioContext)();
-        if (ac.state === 'suspended') ac.resume();
-        var len = ac.sampleRate * 4, buf = ac.createBuffer(1, len, ac.sampleRate), d = buf.getChannelData(0), last = 0;
-        for (var i = 0; i < len; i++) { var w = Math.random() * 2 - 1; last = (last + 0.02 * w) / 1.02; d[i] = last * 3.2; }
-        srcNode = ac.createBufferSource(); srcNode.buffer = buf; srcNode.loop = true;
-        var lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 620;
-        gainNode = ac.createGain(); gainNode.gain.value = 0;
-        srcNode.connect(lp); lp.connect(gainNode); gainNode.connect(ac.destination); srcNode.start();
-        gainNode.gain.linearRampToValueAtTime(0.05, ac.currentTime + 1.6);
-        soundBtn.setAttribute('aria-pressed', 'true');
-      } catch (e) { /* audio unavailable: stay silent */ }
-    } else {
-      var s = srcNode, g = gainNode;
-      if (g) { g.gain.cancelScheduledValues(ac.currentTime); g.gain.setValueAtTime(g.gain.value, ac.currentTime); g.gain.linearRampToValueAtTime(0, ac.currentTime + 0.6); }
-      setTimeout(function () { try { s && s.stop(); } catch (e) {} }, 700);
-      soundBtn.setAttribute('aria-pressed', 'false');
+    if (active !== cur) {
+      if (cur) cur.classList.remove('is-in');
+      active.classList.add('is-in');
+      cur = active;
+      html.style.setProperty('--bg', active.dataset.bg);
+      html.style.setProperty('--fg', active.dataset.fg);
+      var mt = $('meta[name="theme-color"]'); if (mt) mt.setAttribute('content', active.dataset.bg);
+      stops.forEach(function (o) { o.el.classList.toggle('here', o.scene === active); });
     }
-  });
-
-  if (!MOTION) return;
-
-  /* =========================================================
-     MOTION
-     ========================================================= */
-  gsap.registerPlugin(ScrollTrigger);
-  ScrollTrigger.config({ ignoreMobileResize: true });
-  gsap.defaults({ ease: 'power2.out' });
-
-  var vw = function (n) { return innerWidth * n / 100; };
-  var vh = function (n) { return innerHeight * n / 100; };
-
-  /* lay out pixel-space SVG networks (keeps line weights true at any aspect ratio) */
-  function layoutNet(svg) {
-    var w = svg.clientWidth || innerWidth, h = svg.clientHeight || innerHeight;
-    svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
-    $$('line', svg).forEach(function (l) {
-      var p = l.dataset.p.split(',').map(Number);
-      var x1 = p[0] / 100 * w, y1 = p[1] / 100 * h, x2 = p[2] / 100 * w, y2 = p[3] / 100 * h;
-      l.setAttribute('x1', x1); l.setAttribute('y1', y1); l.setAttribute('x2', x2); l.setAttribute('y2', y2);
-      var len = Math.hypot(x2 - x1, y2 - y1);
-      l.dataset.len = len; l.style.strokeDasharray = len;
-    });
+    if (+active.dataset.step !== step) {
+      var prev = +active.dataset.step; active.dataset.step = step; applyStep(active, step, prev);
+    }
+    var p = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
+    ferry.style.setProperty('--p', p.toFixed(4));
+    if (Math.abs(y - lastY) > 2) ferry.classList.toggle('back', y < lastY);
+    lastY = y;
   }
-  var nets = $$('.cn-svg, .net-svg');
-  function layoutNets() { nets.forEach(layoutNet); }
-  layoutNets();
-  ScrollTrigger.addEventListener('refreshInit', layoutNets);
-  ScrollTrigger.addEventListener('refresh', function () { layoutRail(); requestUpdate(); });
+  function req() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
 
-  /* ---------- opening intro on load (short, never blocks scrolling) ---------- */
-  var introDone = false;
-  gsap.timeline({ delay: 0.15, onComplete: function () { introDone = true; gsap.set('.opening__title .ln', { overflow: 'visible' }); } })
-    .to('.opening__media img', { opacity: 1, duration: 1.4, ease: 'power1.out' }, 0)
-    .to('.opening__title .ln > *', { y: 0, yPercent: 0, duration: 1.1, ease: 'power4.out', stagger: 0.12 }, 0.1)
-    .to('.opening__frame', { opacity: 1, duration: 0.8 }, 0.6)
-    .to('.opening__cue', { opacity: 0.8, duration: 0.8 }, 0.9);
-  gsap.set('.opening__title .ln > *', { yPercent: 110, y: 0 });
+  if (MOTION) {
+    scenes.forEach(function (s) { applyStep(s, 0, -1); });
+    window.addEventListener('scroll', req, { passive: true });
+    window.addEventListener('resize', function () { layout(); req(); });
+    window.addEventListener('load', function () { layout(); req(); });
+    layout();
+    requestAnimationFrame(function () { requestAnimationFrame(update); });
+  } else {
+    scenes.forEach(function (s) { s.classList.add('is-in'); var st = $('.stage', s); st.style.background = s.dataset.bg; st.style.color = s.dataset.fg; });
+    nums.forEach(function (n) { n.classList.add('is-on'); });
+    window.addEventListener('scroll', req, { passive: true });
+    window.addEventListener('load', function () { layout(); req(); });
+    layout(); update();
+  }
 
-  /* ---------- generic heading mask reveals ---------- */
-  $$('.mask').forEach(function (m) {
-    gsap.from($$('.ml > span', m), {
-      yPercent: 112, duration: 1, ease: 'power4.out', stagger: 0.1,
-      scrollTrigger: { trigger: m, start: 'top 82%', once: true }
-    });
+  /* copy email */
+  var copy = $('.copy');
+  copy.addEventListener('click', function () {
+    var email = 'allan.work.johnson24@gmail.com';
+    var done = function () { copy.textContent = 'Copied ✓'; copy.classList.add('done'); setTimeout(function () { copy.textContent = 'Copy'; copy.classList.remove('done'); }, 1800); };
+    if (navigator.clipboard) navigator.clipboard.writeText(email).then(done, function () { location.href = 'mailto:' + email; });
+    else location.href = 'mailto:' + email;
   });
-
-  /* centred elements: hand their CSS translate over to GSAP so scale/rotation tweens don't wipe it */
-  gsap.set('.cn-frag, .node', { xPercent: -50, yPercent: -50, x: 0, y: 0 });
-  gsap.set('.ring', { xPercent: -50, yPercent: -50, x: 0, y: 0, scale: 0 });
-  ScrollTrigger.addEventListener('refreshInit', function () {
-    var w = $('.look__word'), L = $('.look__L');
-    gsap.set(w, { transformOrigin: (L.offsetLeft + L.offsetWidth * 0.22) + 'px ' + (L.offsetTop + L.offsetHeight * 0.55) + 'px' });
-  });
-
-  var mm = gsap.matchMedia();
-  mm.add({ desk: '(min-width: 900px)', mob: '(max-width: 899px)' }, function (ctx) {
-    var desk = ctx.conditions.desk;
-
-    /* ===== SCENE 01 — opening choreography ===== */
-    (function () {
-      var stage = $('.opening__stage'), fig = $('.opening__media'), img = $('.opening__media img');
-      var clips = desk
-        ? { slit: 'inset(16vh 18vw 74vh 18vw)', frame: 'inset(10vh 17vw 16vh 17vw)', full: 'inset(0vh 0vw 0vh 0vw)' }
-        : { slit: 'inset(8vh 26vw 76vh 26vw)', frame: 'inset(4vh 16vw 34vh 16vw)', full: 'inset(0vh 0vw 0vh 0vw)' };
-      gsap.set(fig, { clipPath: clips.slit });
-      var tl = gsap.timeline({
-        defaults: { ease: 'none' },
-        scrollTrigger: { trigger: stage, start: 'top top', end: function () { return '+=' + innerHeight * (desk ? 1.7 : 1.3); }, pin: true, scrub: 0.8, invalidateOnRefresh: true }
-      });
-      tl.to('.opening__cue', { autoAlpha: 0, duration: 0.25 }, 0)
-        .to(fig, { clipPath: clips.frame, duration: 1, ease: 'power1.inOut' }, 0)
-        .fromTo(img, { scale: 1.3 }, { scale: 1.12, duration: 1 }, 0)
-        .to('.ln1', { x: function () { return -vw(1.5); }, duration: 1 }, 0)
-        .to('.ln2', { x: function () { return vw(desk ? 7 : 4); }, duration: 1 }, 0)
-        .to('.beginning', { scale: desk ? 1.2 : 1.12, duration: 1, ease: 'power1.inOut' }, 0)
-        .to('.opening__line', { opacity: 1, duration: 0.01 }, 0.5)
-        .fromTo('.opening__line .w', { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, stagger: 0.05, duration: 0.35, ease: 'power2.out' }, 0.5)
-        .to('.opening__frame', { autoAlpha: 0, duration: 0.3 }, 1.05)
-        .to('.opening__meta', { autoAlpha: 0, duration: 0.3 }, 1.05)
-        .to(fig, { clipPath: clips.full, duration: 1, ease: 'power2.inOut' }, 1.1)
-        .to(img, { scale: 1, duration: 1 }, 1.1)
-        .to('.opening__title .ln', { y: function () { return -vh(desk ? 55 : 45); }, autoAlpha: 0, stagger: 0.07, duration: 0.9, ease: 'power2.in' }, 1.15)
-        .to('.opening__line', { y: function () { return -vh(desk ? 30 : 4); }, scale: desk ? 1.25 : 1.1, transformOrigin: '0% 100%', duration: 1, ease: 'power2.inOut' }, 1.35)
-        .to('.opening__shade', { opacity: 1, duration: 0.8 }, 1.9)
-        .to(img, { scale: 1.06, duration: 0.8 }, 2.1)
-        .to('.opening__index', { autoAlpha: 0, duration: 0.3 }, 2.2);
-    })();
-
-    /* ===== SCENE 02 — listen ===== */
-    (function () {
-      var frags = $$('.listen .frag'), words = $$('.listen__big .w'), notes = $$('.listen .note');
-      var tl = gsap.timeline({
-        defaults: { ease: 'none' },
-        scrollTrigger: { trigger: '.listen', start: 'top top', end: function () { return '+=' + innerHeight * (desk ? 1.9 : 1.5); }, pin: true, scrub: 0.8, invalidateOnRefresh: true }
-      });
-      tl.fromTo(words, { opacity: 0.12 }, { opacity: 1, stagger: 0.14, duration: 0.4 }, 0.05);
-      frags.forEach(function (f, i) {
-        tl.fromTo(f, { clipPath: 'inset(100% -12% -12% -12%)', y: 70 }, { clipPath: 'inset(0% -12% -12% -12%)', y: 0, duration: 0.7, ease: 'power2.out' }, 0.1 + i * 0.32);
-        tl.fromTo(f.querySelector('img'), { scale: 1.25 }, { scale: 1, duration: 1.2 }, 0.1 + i * 0.32);
-        tl.to(f, { yPercent: -(14 + (i % 3) * 12), duration: 2.6 }, 0);
-      });
-      notes.forEach(function (n, i) {
-        tl.fromTo(n, { clipPath: 'inset(-20% 100% -20% 0%)' }, { clipPath: 'inset(-20% 0% -20% 0%)', duration: 0.45 }, 1.0 + i * 0.35);
-      });
-      tl.to({}, { duration: 0.3 });
-    })();
-
-    /* ===== SCENE 02 — journey ===== */
-    (function () {
-      var track = $('.journey__track'), slips = $$('.journey .slip, .journey .jt-end');
-      if (desk) {
-        var dist = function () { return Math.max(0, track.scrollWidth - innerWidth); };
-        var tween = gsap.to(track, {
-          x: function () { return -dist(); }, ease: 'none',
-          scrollTrigger: { trigger: '.journey', start: 'top top', end: function () { return '+=' + dist(); }, pin: true, scrub: 0.8, invalidateOnRefresh: true }
-        });
-        gsap.fromTo('.journey__fill', { scaleX: 0 }, { scaleX: 1, ease: 'none', scrollTrigger: { trigger: '.journey', start: 'top top', end: function () { return '+=' + dist(); }, scrub: 0.8, invalidateOnRefresh: true } });
-        slips.forEach(function (s) {
-          gsap.from(s, { y: 90, autoAlpha: 0, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: s, containerAnimation: tween, start: 'left 88%', toggleActions: 'play none none reverse' } });
-        });
-      } else {
-        gsap.fromTo('.journey__fill', { scaleY: 0 }, { scaleY: 1, ease: 'none', scrollTrigger: { trigger: track, start: 'top 70%', end: 'bottom 70%', scrub: 0.6 } });
-        slips.forEach(function (s) {
-          gsap.from(s, { y: 50, autoAlpha: 0, duration: 0.7, ease: 'power3.out', scrollTrigger: { trigger: s, start: 'top 86%', toggleActions: 'play none none reverse' } });
-        });
-      }
-    })();
-
-    /* ===== SCENE 03 — opening statement ===== */
-    gsap.to('.persp .strike', { '--s': 1, ease: 'none', scrollTrigger: { trigger: '.persp__a', start: 'top 80%', end: 'top 45%', scrub: 0.6 } });
-    gsap.from('.persp__b .w', { yPercent: 40, autoAlpha: 0, stagger: 0.06, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: '.persp__b', start: 'top 78%', toggleActions: 'play none none reverse' } });
-
-    /* ===== SCENE 03 — LOOK · ASK · CONNECT · TELL ===== */
-    (function () {
-      var verbs = $$('.verb'), look = $('.look__word'), L = $('.look__L');
-      var idx = $$('.verbs__index span');
-      gsap.set(verbs.slice(1), { autoAlpha: 0 });
-      gsap.set('.ask__q', desk ? { xPercent: -62, yPercent: -52, x: 0, y: 0 } : { xPercent: -50, yPercent: -70, x: 0, y: 0 });
-      function setOrigin() {
-        gsap.set(look, { transformOrigin: (L.offsetLeft + L.offsetWidth * 0.22) + 'px ' + (L.offsetTop + L.offsetHeight * 0.55) + 'px' });
-      }
-      setOrigin();
-      var cnLines = $$('.cn-svg line'), cnFrags = $$('.cn-frag');
-      var marks = [0, 2.6, 4.9, 7.2];
-      var tl = gsap.timeline({
-        defaults: { ease: 'none' },
-        scrollTrigger: {
-          trigger: '.verbs', start: 'top top', end: function () { return '+=' + innerHeight * (desk ? 5.2 : 4.2); }, pin: true, scrub: 0.8, invalidateOnRefresh: true,
-          onUpdate: function () {
-            var t = tl.time(), a = 0;
-            for (var i = 0; i < marks.length; i++) if (t >= marks[i] - 0.2) a = i;
-            idx.forEach(function (s, k) { s.classList.toggle('is-active', k === a); });
-          }
-        }
-      });
-      // i. LOOK — the word becomes the photograph
-      tl.fromTo(look, { scale: 0.92 }, { scale: 1, duration: 0.4 }, 0)
-        .fromTo('.verb--look .verb__cap', { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.3 }, 0.2)
-        .to(look, { scale: desk ? 70 : 55, duration: 1.1, ease: 'power3.in' }, 0.7)
-        .to('.look__img', { opacity: 1, duration: 0.35 }, 1.45)
-        .fromTo('.look__img img', { scale: 1.25 }, { scale: 1, duration: 0.9 }, 1.45)
-        .to(look, { autoAlpha: 0, duration: 0.1 }, 1.8)
-        .to('.verb--look', { autoAlpha: 0, duration: 0.3 }, 2.3);
-      // ii. ASK — the letters give way to the question
-      tl.set('.verb--ask', { autoAlpha: 1 }, 2.6)
-        .fromTo('.ask__word span', { yPercent: 100, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, stagger: 0.08, duration: 0.35, ease: 'power3.out' }, 2.6)
-        .fromTo('.verb--ask .verb__cap', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3 }, 2.7)
-        .to('.ask__word span', { x: function (i) { return (i - 1) * vw(desk ? 30 : 34); }, autoAlpha: 0, rotation: function (i) { return (i - 1) * 12; }, duration: 0.6, ease: 'power2.in' }, 3.15)
-        .fromTo('.ask__q', { scale: 0.3, rotation: -28, autoAlpha: 0 }, { scale: 1, rotation: 0, autoAlpha: 1, duration: 0.7, ease: 'power3.out' }, 3.25)
-        .fromTo('.ask__qs li', { autoAlpha: 0, x: 40 }, { autoAlpha: 1, x: 0, stagger: 0.18, duration: 0.3, ease: 'power2.out' }, 3.6)
-        .to('.verb--ask', { autoAlpha: 0, duration: 0.3 }, 4.6);
-      // iii. CONNECT — fragments, then the lines between them
-      tl.set('.verb--connect', { autoAlpha: 1 }, 4.9)
-        .fromTo(cnFrags, { autoAlpha: 0, scale: 0.6 }, { autoAlpha: 1, scale: 1, stagger: 0.1, duration: 0.4, ease: 'back.out(1.4)' }, 4.9)
-        .fromTo(cnLines, { strokeDashoffset: function (i, el) { return el.dataset.len; } }, { strokeDashoffset: 0, stagger: 0.12, duration: 0.45 }, 5.25)
-        .fromTo('.connect__word', { letterSpacing: '-0.08em', autoAlpha: 0 }, { letterSpacing: desk ? '0.32em' : '0.12em', autoAlpha: 1, duration: 1.3 }, 5.0)
-        .fromTo('.verb--connect .verb__cap', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3 }, 5.4)
-        .to('.verb--connect', { autoAlpha: 0, duration: 0.3 }, 6.9);
-      // iv. TELL — everything resolves into one composition
-      tl.set('.verb--tell', { autoAlpha: 1 }, 7.2)
-        .fromTo('.tell__word', { yPercent: 60, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 0.6, ease: 'power3.out' }, 7.2)
-        .fromTo('.tell__i1', { clipPath: 'inset(100% 0% 0% 0%)', y: 60 }, { clipPath: 'inset(0% 0% 0% 0%)', y: 0, duration: 0.6, ease: 'power2.out' }, 7.35)
-        .fromTo('.tell__i2', { clipPath: 'inset(0% 100% 0% 0%)', x: -60 }, { clipPath: 'inset(0% 0% 0% 0%)', x: 0, duration: 0.6, ease: 'power2.out' }, 7.5)
-        .fromTo('.tell__i3', { clipPath: 'inset(50% 50% 50% 50%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.5, ease: 'power2.out' }, 7.7)
-        .fromTo('.tell__sent .w', { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, stagger: 0.04, duration: 0.3 }, 7.85)
-        .fromTo('.verb--tell .verb__cap', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3 }, 7.9)
-        .to('.tell__img img', { yPercent: -6, scale: 1.08, duration: 1.3 }, 7.9)
-        .to({}, { duration: 0.4 });
-    })();
-
-    /* ===== SCENE 04 — capabilities ===== */
-    (function () {
-      var caps = $$('.cap');
-      var draftDels = $$('.draft del'), draftIns = $$('.draft ins');
-      if (desk) {
-        var list = $$('.caps__list li'), cur = $('.caps__count .cur');
-        var bgs = ['#E7E0D3', '#F3EFE5', '#DCD3C2', '#EADFCF'];
-        gsap.set(caps.slice(1), { autoAlpha: 0 });
-        gsap.set('.caps__bg', { backgroundColor: bgs[0] });
-        gsap.set(draftDels, { '--strike': '0%' });
-        gsap.set(draftIns, { autoAlpha: 0, y: 10 });
-        var tl = gsap.timeline({
-          defaults: { ease: 'none' },
-          scrollTrigger: {
-            trigger: '.caps', start: 'top top', end: function () { return '+=' + innerHeight * 3.6; }, pin: true, scrub: 0.8, invalidateOnRefresh: true,
-            onUpdate: function (self) {
-              var a = Math.min(3, Math.floor(tl.time() / 1.2 + 0.25));
-              list.forEach(function (li, k) { li.classList.toggle('is-active', k === a); });
-              cur.textContent = '0' + (a + 1);
-            }
-          }
-        });
-        var enter = gsap.timeline({ scrollTrigger: { trigger: '.caps', start: 'top 65%', toggleActions: 'play none none reverse' } });
-        enter.from('.caps__head', { yPercent: 30, autoAlpha: 0, duration: 0.9, ease: 'power3.out' }, 0)
-          .from($$('.ci', caps[0]), { y: 40, autoAlpha: 0, stagger: 0.08, duration: 0.8, ease: 'power3.out' }, 0.1)
-          .fromTo($('.cap__fig', caps[0]), { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.1, ease: 'power3.out' }, 0.1)
-          .fromTo($('.cap__fig img', caps[0]), { scale: 1.25 }, { scale: 1, duration: 1.4, ease: 'power2.out' }, 0.1);
-        tl.to({}, { duration: 0.6 }, 0);
-        for (var i = 1; i < caps.length; i++) {
-          var t0 = i * 1.2, prev = caps[i - 1], next = caps[i];
-          tl.to($$('.ci', prev), { y: -50, autoAlpha: 0, stagger: 0.04, duration: 0.3, ease: 'power2.in' }, t0)
-            .to($('.cap__fig', prev), { clipPath: 'inset(0% 0% 100% 0%)', duration: 0.4, ease: 'power2.in' }, t0)
-            .set(prev, { autoAlpha: 0 }, t0 + 0.42)
-            .to('.caps__bg', { backgroundColor: bgs[i], duration: 0.5 }, t0)
-            .set(next, { autoAlpha: 1 }, t0 + 0.2)
-            .fromTo($$('.ci', next), { y: 50, autoAlpha: 0 }, { y: 0, autoAlpha: 1, stagger: 0.06, duration: 0.35, ease: 'power2.out' }, t0 + 0.25)
-            .fromTo($('.cap__fig', next), { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.5, ease: 'power2.out' }, t0 + 0.25)
-            .fromTo($('.cap__fig img', next), { scale: 1.25 }, { scale: 1, duration: 0.8 }, t0 + 0.25);
-          if (next.classList.contains('cap--words')) {
-            draftDels.forEach(function (d, k) {
-              tl.to(d, { '--strike': '100%', duration: 0.18 }, t0 + 0.55 + k * 0.18);
-              tl.to(draftIns[k], { autoAlpha: 1, y: 0, duration: 0.15 }, t0 + 0.65 + k * 0.18);
-            });
-          }
-        }
-        tl.to({}, { duration: 0.6 });
-      } else {
-        caps.forEach(function (c) {
-          var fig = $('.cap__fig', c);
-          gsap.fromTo(fig, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1, ease: 'power3.out', scrollTrigger: { trigger: fig, start: 'top 85%', toggleActions: 'play none none reverse' } });
-          gsap.from($$('.ci', c), { y: 36, autoAlpha: 0, stagger: 0.08, duration: 0.7, ease: 'power3.out', scrollTrigger: { trigger: c, start: 'top 80%', toggleActions: 'play none none reverse' } });
-        });
-        gsap.set(draftDels, { '--strike': '0%' });
-        gsap.to(draftDels, { '--strike': '100%', stagger: 0.3, duration: 0.5, scrollTrigger: { trigger: '.draft', start: 'top 75%', toggleActions: 'play none none reverse' } });
-      }
-      gsap.fromTo('.toolkit__row', { x: function () { return vw(8); } }, { x: function () { return -Math.max(0, $('.toolkit__row').scrollWidth - innerWidth * 0.85); }, ease: 'none', scrollTrigger: { trigger: '.toolkit', start: 'top bottom', end: 'bottom top', scrub: 0.6, invalidateOnRefresh: true } });
-    })();
-
-    /* ===== SCENE 05 — the ripple effect ===== */
-    gsap.from('.impact__intro .w', { autoAlpha: 0.1, stagger: 0.03, ease: 'none', scrollTrigger: { trigger: '.impact__intro h2', start: 'top 80%', end: 'bottom 45%', scrub: 0.6 } });
-    (function () {
-      var stats = $$('.stat'), nodes = $$('.node--stat'), soft = $$('.node--soft'), core = $('.node--core');
-      var lines = $$('.net-svg line'), rings = $$('.ring');
-      var pos = [[20, 28], [80, 26], [78, 74], [22, 72]];
-      var seed = 7; function rnd() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
-      var scatter = stats.map(function (s) {
-        return $$('.ch', s).map(function () { return { x: rnd() * 2 - 1, y: rnd() * 2 - 1, r: (rnd() * 2 - 1) * 120, s: 0.4 + rnd() * 1.4 }; });
-      });
-      gsap.set(stats, { autoAlpha: 0 });
-      var seg = 2.3;
-      var tl = gsap.timeline({
-        defaults: { ease: 'none' },
-        scrollTrigger: { trigger: '.impact__stage', start: 'top top', end: function () { return '+=' + innerHeight * (desk ? 6.2 : 5); }, pin: true, scrub: 0.9, invalidateOnRefresh: true }
-      });
-      stats.forEach(function (s, i) {
-        var t0 = i * seg, chars = $$('.ch', s), sc = scatter[i];
-        tl.set(s, { autoAlpha: 1, x: 0, y: 0, scale: 1 }, t0)
-          .fromTo(chars, {
-            x: function (k) { return sc[k].x * vw(42); }, y: function (k) { return sc[k].y * vh(38); },
-            rotation: function (k) { return sc[k].r; }, scale: function (k) { return sc[k].s; }, autoAlpha: 0
-          }, { x: 0, y: 0, rotation: 0, scale: 1, autoAlpha: 1, stagger: 0.05, duration: 0.9, ease: 'power3.out' }, t0)
-          .fromTo($('.stat__k', s), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3 }, t0 + 0.3)
-          .fromTo($('.stat__desc', s), { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: 'power2.out' }, t0 + 0.75)
-          .to([$('.stat__k', s), $('.stat__desc', s)], { autoAlpha: 0, duration: 0.25 }, t0 + 1.6)
-          .to($('.stat__num', s), {
-            scale: 0.16,
-            x: function () { return vw(pos[i][0] - 50); }, y: function () { return vh(pos[i][1] - 50); },
-            duration: 0.55, ease: 'power2.inOut'
-          }, t0 + 1.65)
-          .to(s, { autoAlpha: 0, duration: 0.15 }, t0 + 2.12)
-          .fromTo(nodes[i], { autoAlpha: 0, scale: 0.6 }, { autoAlpha: 1, scale: 1, duration: 0.2 }, t0 + 2.05);
-      });
-      var tN = stats.length * seg;
-      tl.fromTo(core, { autoAlpha: 0, scale: 0.7 }, { autoAlpha: 1, scale: 1, duration: 0.4, ease: 'power2.out' }, tN)
-        .fromTo(rings, { scale: 0, autoAlpha: 0.9 }, { scale: 1, autoAlpha: function (i) { return [0.6, 0.4, 0.22][i]; }, stagger: 0.18, duration: 0.9, ease: 'power2.out' }, tN)
-        .fromTo(lines, { strokeDashoffset: function (i, el) { return el.dataset.len; } }, { strokeDashoffset: 0, stagger: 0.06, duration: 0.5 }, tN + 0.2)
-        .fromTo(soft, { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, stagger: 0.15, duration: 0.35 }, tN + 0.6)
-        .to('.impact__final', { autoAlpha: 0.7, duration: 0.3 }, tN + 1.1)
-        .to({}, { duration: 0.6 });
-    })();
-
-    /* ===== SCENE 06 — archive ===== */
-    (function () {
-      var tc = $('.tide .tc');
-      function pad(n) { return (n < 10 ? '0' : '') + n; }
-      var tlT = gsap.timeline({
-        defaults: { ease: 'none' },
-        scrollTrigger: {
-          trigger: '.tide', start: 'top top', end: function () { return '+=' + innerHeight * (desk ? 2.4 : 1.9); }, pin: true, scrub: 0.8, invalidateOnRefresh: true,
-          onUpdate: function (self) {
-            var f = Math.floor(self.progress * 24 * 42), s = Math.floor(f / 24);
-            tc.textContent = '00:00:' + pad(s) + ':' + pad(f % 24);
-          }
-        }
-      });
-      tlT.to('.tide__media', { clipPath: 'inset(0vh 0vw 0vh 0vw)', duration: 1.2, ease: 'power2.inOut' }, 0)
-        .to('.tide__media img', { scale: 1, duration: 1.6 }, 0)
-        .fromTo('.tide__title', { x: function () { return vw(desk ? 42 : 30); } }, { x: 0, duration: 1.5, ease: 'power1.inOut' }, 0)
-        .to('.tide__title', { y: function () { return -vh(desk ? 14 : 4); }, duration: 0.8 }, 1.3)
-        .to('.tide__shade', { opacity: 1, duration: 0.7 }, 1.2)
-        .fromTo('.tide .ti', { autoAlpha: 0, y: 50 }, { autoAlpha: 1, y: 0, stagger: 0.15, duration: 0.5, ease: 'power2.out' }, 1.45)
-        .to({}, { duration: 0.5 });
-
-      var shift = desk ? 0.5 : 0.28;
-      var tlE = gsap.timeline({
-        defaults: { ease: 'none' },
-        scrollTrigger: { trigger: '.essence', start: 'top top', end: function () { return '+=' + innerHeight * (desk ? 2 : 1.6); }, pin: true, scrub: 0.8, invalidateOnRefresh: true }
-      });
-      tlE.fromTo('.essence__title', { xPercent: desk ? 18 : 10, autoAlpha: 0.2 }, { xPercent: 0, autoAlpha: 1, duration: 1.2, ease: 'power2.out' }, 0)
-        .fromTo('.book', { rotation: -9, y: function () { return vh(14); }, scale: 0.88 }, { rotation: 0, y: 0, scale: 1, duration: 0.8, ease: 'power2.out' }, 0)
-        .to('.book__inner', { xPercent: shift * 100, duration: 0.9, ease: 'power2.inOut' }, 0.75)
-        .to('.book__cover', { rotationY: -168, duration: 0.9, ease: 'power2.inOut' }, 0.75)
-        .fromTo('.essence .ei', { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, stagger: 0.12, duration: 0.45, ease: 'power2.out' }, 0.9)
-        .to({}, { duration: 0.4 });
-    })();
-
-    /* ===== SCENE 07 — the next chapter (slower, quieter) ===== */
-    gsap.to('.contact__portrait', { clipPath: 'inset(0% 0% 0% 0%)', ease: 'none', scrollTrigger: { trigger: '.contact__portrait', start: 'top 90%', end: 'top 30%', scrub: 1 } });
-    gsap.to('.contact__portrait img', { scale: 1, ease: 'none', scrollTrigger: { trigger: '.contact__portrait', start: 'top 90%', end: 'bottom 40%', scrub: 1 } });
-    gsap.from('.contact__q', { scale: 0.9, autoAlpha: 0, duration: 1.4, ease: 'power3.out', scrollTrigger: { trigger: '.contact__q', start: 'top 85%', toggleActions: 'play none none reverse' } });
-    gsap.from('.contact .cr', { y: 30, autoAlpha: 0, stagger: 0.12, duration: 1.1, ease: 'power3.out', scrollTrigger: { trigger: '.contact__sup', start: 'top 90%', toggleActions: 'play none none reverse' } });
-    gsap.from('.foot p', { y: 20, autoAlpha: 0, stagger: 0.1, duration: 0.9, scrollTrigger: { trigger: '.foot', start: 'top 98%', toggleActions: 'play none none reverse' } });
-
-  });
-
-  /* refresh once fonts and images have settled so pin distances are exact */
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { ScrollTrigger.refresh(); });
-  window.addEventListener('load', function () { ScrollTrigger.refresh(); });
 })();
 </script>
 </body>
